@@ -1,0 +1,35 @@
+# Visionize website
+
+A plain static site: no build step, no framework, no tracking. About 20 KB in total.
+
+| File | What |
+|---|---|
+| `index.html` | Home: hero, services, how we work, why us, testimonials (placeholders), call to action |
+| `contact.html` | Contact form + email + booking link |
+| `privacy.html` | Short privacy notice (UK GDPR / India DPDP Act) |
+| `assets/styles.css` | All styles (mobile-first) |
+| `assets/site.js` | Contact form handling + footer year |
+| `assets/logo.svg`, `favicon.svg` | Placeholder logo |
+
+## Before going live: replace the placeholders
+
+Search the project for these and replace them:
+
+| Placeholder | Replace with | Where |
+|---|---|---|
+| `hello@YOUR-DOMAIN` | Your email address | all pages, `contact.html` form `data-email` |
+| `YOUR-DOMAIN` | Your domain, e.g. `visionize.co.uk` | canonical/og tags, `robots.txt`, `sitemap.xml` |
+| `https://FORM-ENDPOINT` | Your form service URL (e.g. a free Formspree form) | `contact.html` (`action` and `data-endpoint`) |
+| `https://BOOKING-LINK` | Your Calendly / Cal.com / Google booking page | `contact.html` |
+| `assets/logo.svg` | Your logo (also `favicon.svg`) | file |
+| "Photo" circle | Your photo | `index.html`, Why us section |
+| `[Client quote goes here]` etc. | Real testimonials, with permission | `index.html`, What clients say |
+| `[DATE]`, `[name your providers]`, `[12 months: confirm]` | Your details | `privacy.html` |
+
+Until the form endpoint is set, the contact form still works: it opens the visitor's
+email app with their answers filled in, addressed to your email.
+
+## Publish
+
+GitHub Pages: Settings → Pages → Deploy from a branch → pick the branch and `/ (root)`.
+Netlify or Cloudflare Pages also work: drag the folder in, no build command.

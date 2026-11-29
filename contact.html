@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a free Business Health Check | Visionize</title>
+  <meta name="description" content="Tell us what's slowing your business down and book a free 60 to 90 minute Business Health Check. For small businesses in the UK and India.">
+  <link rel="canonical" href="https://YOUR-DOMAIN/contact.html">
+  <meta name="theme-color" content="#0f6e63">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="./">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
+        Visionize
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a class="link" href="./#services">What we do</a>
+        <a class="link" href="./#how">How we work</a>
+        <a class="link" href="./#why">Why us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section>
+      <div class="wrap contact-layout">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h1>Book a free Health Check</h1>
+          <p class="lead">Tell us a little about your business. We'll reply within two working days to set up a time that suits you, UK or India.</p>
+
+          <!--
+            FORM SETUP: set data-endpoint to your form service URL (e.g. Formspree:
+            https://formspree.io/f/xxxxxxx). Until then, submitting opens the visitor's
+            email app with their answers filled in, addressed to data-email.
+          -->
+          <form class="form" id="contact-form" method="post"
+                action="https://FORM-ENDPOINT"
+                data-endpoint="https://FORM-ENDPOINT"
+                data-email="hello@YOUR-DOMAIN" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="business">Business name</label>
+                <input id="business" name="business" type="text" autocomplete="organization" required>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone or WhatsApp <span class="hint">(optional, with country code)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+44 or +91 …">
+              </div>
+            </div>
+            <div class="field">
+              <label for="message">What's slowing your business down?</label>
+              <textarea id="message" name="message" required placeholder="For example: I don't know which products actually make money, or bookings get lost in WhatsApp."></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <p class="form-note">We only use these details to reply to you. See our <a href="privacy.html">privacy notice</a>.</p>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            <div><button class="btn" type="submit">Book a free Health Check</button></div>
+          </form>
+        </div>
+
+        <aside class="card" style="margin-top:32px">
+          <h2 style="font-size:1.25rem">Other ways to reach us</h2>
+          <p>Email: <a href="mailto:hello@YOUR-DOMAIN">hello@YOUR-DOMAIN</a></p>
+          <!-- PLACEHOLDER: replace https://BOOKING-LINK with your Calendly / Cal.com / Google booking page -->
+          <p>Prefer to pick a time yourself?</p>
+          <p><a class="btn btn-ghost" href="https://BOOKING-LINK" rel="noopener">Choose a time</a></p>
+          <h3 style="margin-top:24px">What happens next</h3>
+          <ul class="checks">
+            <li>We reply and agree a time for a 60 to 90 minute call.</li>
+            <li>We talk through how your business runs today.</li>
+            <li>You get a one-page summary of what we found and what we'd fix.</li>
+            <li>No obligation and no hard sell.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; <span data-year>2026</span> Visionize. Serving the UK and India.</span>
+      <span>
+        <a href="mailto:hello@YOUR-DOMAIN">hello@YOUR-DOMAIN</a> ·
+        <a href="./">Home</a> ·
+        <a href="privacy.html">Privacy</a>
+      </span>
+    </div>
+  </footer>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
