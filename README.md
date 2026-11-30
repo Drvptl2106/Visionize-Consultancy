@@ -9,7 +9,7 @@ A plain static site: no build step, no framework, no tracking. About 20 KB in to
 | `privacy.html` | Short privacy notice (UK GDPR / India DPDP Act) |
 | `assets/styles.css` | All styles (mobile-first) |
 | `assets/site.js` | Contact form handling + footer year |
-| `assets/logo.svg`, `favicon.svg` | Placeholder logo |
+| `assets/logo.svg`, `favicon.svg` | Logo (orange V), redrawn as SVG from the LinkedIn page |
 
 ## Before going live: replace the placeholders
 
@@ -21,7 +21,6 @@ Search the project for these and replace them:
 | `YOUR-DOMAIN` | Your domain, e.g. `visionize.co.uk` | canonical/og tags, `robots.txt`, `sitemap.xml` |
 | `https://FORM-ENDPOINT` | Your form service URL (e.g. a free Formspree form) | `contact.html` (`action` and `data-endpoint`) |
 | `https://BOOKING-LINK` | Your Calendly / Cal.com / Google booking page | `contact.html` |
-| `assets/logo.svg` | Your logo (also `favicon.svg`) | file |
 | "Photo" circle | Your photo | `index.html`, Why us section |
 | `[Client quote goes here]` etc. | Real testimonials, with permission | `index.html`, What clients say |
 | `[DATE]`, `[name your providers]`, `[12 months: confirm]` | Your details | `privacy.html` |
@@ -33,3 +32,7 @@ email app with their answers filled in, addressed to your email.
 
 GitHub Pages: Settings → Pages → Deploy from a branch → pick the branch and `/ (root)`.
 Netlify or Cloudflare Pages also work: drag the folder in, no build command.
+
+## Colours
+
+Orange `#FC6704` (logo, buttons), charcoal `#241F1B` (text, dark sections), deeper orange `#BF4B00` for orange text and links so it stays readable.
