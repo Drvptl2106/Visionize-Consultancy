@@ -8,7 +8,8 @@ A plain static site: no build step, no framework, no tracking. About 20 KB in to
 | `contact.html` | Contact form + email + booking link |
 | `privacy.html` | Short privacy notice (UK GDPR / India DPDP Act) |
 | `assets/styles.css` | All styles (mobile-first) |
-| `assets/site.js` | Contact form handling + footer year |
+| `assets/site.js` | Contact form, demo, calculator, and the motion layer (smooth scroll, stacking cards, spring glow, magnetic buttons) |
+| `assets/vendor/lenis.min.js` | Lenis 1.1.13 smooth scroll (MIT), self-hosted |
 | `assets/logo.svg`, `favicon.svg` | Logo (orange V), redrawn as SVG from the LinkedIn page |
 
 ## Before going live: replace the placeholders
@@ -36,3 +37,7 @@ Netlify or Cloudflare Pages also work: drag the folder in, no build command.
 ## Colours
 
 Orange `#FC6704` (logo, buttons), charcoal `#241F1B` (text, dark sections), deeper orange `#BF4B00` for orange text and links so it stays readable.
+
+## Motion
+
+The stacking cards and spring mouse-follow are inspired by Skiper UI (Skiper 16 and Skiper 61), rebuilt in plain JavaScript. All motion switches off for visitors who set "reduce motion" on their device, and the mouse effects are off on touch screens.

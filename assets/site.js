@@ -178,3 +178,131 @@
     document.documentElement.classList.remove('js');
   }
 })();
+
+// ===== Motion layer: smooth scroll, progress bar, stacking cards, spring glow, magnetic buttons =====
+// Effects inspired by Skiper UI (Skiper 16 sticky card stack, Skiper 61 spring mouse follow),
+// rebuilt here in plain JavaScript. Smooth scroll by Lenis (MIT).
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // --- Lenis smooth scroll ---
+  var lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        var target = id.length > 1 && document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -72 });
+        history.replaceState(null, '', id);
+      });
+    });
+  }
+
+  // --- Scroll progress bar + stacking cards (both driven by scroll position) ---
+  var bar = document.querySelector('.progress');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.stack-item'));
+  var cards = items.map(function (it) { return it.querySelector('.stack-card'); });
+  var ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+      if (reduce || !items.length) return;
+      // p[j] = how far card j has slid up onto the cards before it (0..1)
+      var p = items.map(function (it, j) {
+        if (j === 0) return 0;
+        var prev = items[j - 1];
+        var stickTop = parseFloat(getComputedStyle(it).top) || 0;
+        var range = prev.offsetHeight + parseFloat(getComputedStyle(prev).marginBottom);
+        var d = it.getBoundingClientRect().top - stickTop;
+        return Math.max(0, Math.min(1, 1 - d / range));
+      });
+      cards.forEach(function (c, i) {
+        var s = 0;
+        for (var j = i + 1; j < p.length; j++) s += p[j];
+        c.style.transform = 'scale(' + (1 - 0.06 * s).toFixed(4) + ')';
+        c.style.filter = s > 0 ? 'brightness(' + (1 - 0.12 * s).toFixed(3) + ')' : '';
+      });
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  if (reduce || !finePointer) return;
+
+  // --- Spring physics (same idea as framer-motion's useSpring) ---
+  function Spring(stiffness, damping, mass) {
+    this.k = stiffness; this.c = damping; this.m = mass;
+    this.x = 0; this.v = 0; this.to = 0;
+  }
+  Spring.prototype.step = function (dt) {
+    var a = (this.k * (this.to - this.x) - this.c * this.v) / this.m;
+    this.v += a * dt; this.x += this.v * dt;
+  };
+  Spring.prototype.jump = function (v) { this.x = this.to = v; this.v = 0; };
+
+  var followers = [];
+  document.querySelectorAll('[data-glow]').forEach(function (sec) {
+    var glow = document.createElement('div'); glow.className = 'glow'; sec.prepend(glow);
+    var f = {
+      sec: sec, el: glow, inside: false,
+      x: new Spring(60, 14, 1), y: new Spring(60, 14, 1), o: new Spring(60, 14, 1)
+    };
+    followers.push(f);
+    if (sec.classList.contains('dark')) {
+      var dot = document.createElement('div'); dot.className = 'glow-dot'; sec.appendChild(dot);
+      // Snappy spring, the values from Skiper 61: mass .1, damping 10, stiffness 131
+      followers.push({ sec: sec, el: dot, dot: true, x: new Spring(131, 10, 0.1), y: new Spring(131, 10, 0.1), o: new Spring(131, 10, 0.1), s: new Spring(131, 10, 0.1) });
+    }
+  });
+
+  followers.forEach(function (f) {
+    f.sec.addEventListener('pointerenter', function (e) {
+      var r = f.sec.getBoundingClientRect();
+      if (!f.o.x) { f.x.jump(e.clientX - r.left); f.y.jump(e.clientY - r.top); }
+      f.o.to = 1; if (f.s) f.s.to = 1;
+    });
+    f.sec.addEventListener('pointermove', function (e) {
+      var r = f.sec.getBoundingClientRect();
+      f.x.to = e.clientX - r.left; f.y.to = e.clientY - r.top;
+    });
+    f.sec.addEventListener('pointerleave', function () { f.o.to = 0; if (f.s) f.s.to = 0; });
+  });
+
+  var last = performance.now();
+  (function loop(now) {
+    var dt = Math.min(0.033, (now - last) / 1000); last = now;
+    var sub = 4, h = dt / sub;
+    followers.forEach(function (f) {
+      for (var i = 0; i < sub; i++) { f.x.step(h); f.y.step(h); f.o.step(h); if (f.s) f.s.step(h); }
+      var sc = f.s ? Math.max(0, f.s.x) : 1;
+      f.el.style.opacity = Math.max(0, Math.min(1, f.o.x)).toFixed(3);
+      f.el.style.transform = 'translate3d(' + f.x.x.toFixed(1) + 'px,' + f.y.x.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
+    });
+    requestAnimationFrame(loop);
+  })(last);
+
+  // --- Magnetic buttons ---
+  document.querySelectorAll('.btn').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      b.classList.add('magnet-active');
+      b.style.transform = 'translate(' + (dx * 0.22).toFixed(1) + 'px,' + (dy * 0.35).toFixed(1) + 'px)';
+    });
+    b.addEventListener('pointerleave', function () {
+      b.classList.remove('magnet-active');
+      b.style.transform = '';
+    });
+  });
+})();

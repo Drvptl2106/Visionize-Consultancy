@@ -16,6 +16,7 @@
   <script>document.documentElement.className += " js";</script>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -35,7 +36,7 @@
 
   <main id="main">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero" data-glow>
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">For small businesses in the UK and India</p>
@@ -46,9 +47,6 @@
             <a class="btn btn-ghost" href="#how">How it works</a>
           </div>
           <p class="hero-note">Free, 60 to 90 minutes, no obligation.</p>
-          <ul class="audience" aria-label="Who we work with">
-            <li>Shops</li><li>Cafes</li><li>Homestays</li><li>Salons</li><li>Small service firms</li><li>Solo founders</li>
-          </ul>
         </div>
 
         <!-- Before / after demo. Sample data for a made-up cafe, not a real client. -->
@@ -89,6 +87,11 @@
         </div>
       </div>
     </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-label="Who we work with: shops, cafes, homestays, salons, small service firms and solo founders in the UK and India">
+      <div class="marquee-track" aria-hidden="true"><span>Shops</span><i aria-hidden="true">✦</i><span>Cafes</span><i aria-hidden="true">✦</i><span>Homestays</span><i aria-hidden="true">✦</i><span>Salons</span><i aria-hidden="true">✦</i><span>Small service firms</span><i aria-hidden="true">✦</i><span>Solo founders</span><i aria-hidden="true">✦</i><span>UK</span><i aria-hidden="true">✦</i><span>India</span><i aria-hidden="true">✦</i><span>Shops</span><i aria-hidden="true">✦</i><span>Cafes</span><i aria-hidden="true">✦</i><span>Homestays</span><i aria-hidden="true">✦</i><span>Salons</span><i aria-hidden="true">✦</i><span>Small service firms</span><i aria-hidden="true">✦</i><span>Solo founders</span><i aria-hidden="true">✦</i><span>UK</span><i aria-hidden="true">✦</i><span>India</span><i aria-hidden="true">✦</i></div>
+    </div>
 
     <!-- Clarity: what we are and aren't -->
     <section class="alt">
@@ -225,21 +228,58 @@
           <h2>Three simple steps</h2>
           <p class="lead">Start with the free Health Check. Go further only if it makes sense for you.</p>
         </div>
-        <ol class="steps grid grid-3">
-          <li class="step card">
-            <span class="num" aria-hidden="true">1</span>
-            <h3>Free Business Health Check</h3>
-            <p>A 60 to 90 minute session, plus a one-page summary of what we found and what we'd fix. No obligation.</p>
+        <ol class="stack" id="stack">
+          <li class="stack-item" style="--i:0">
+            <div class="stack-card s1">
+              <div class="stack-text">
+                <span class="stack-num">01</span>
+                <h3>Free Business Health Check</h3>
+                <p>A 60 to 90 minute session, plus a one-page summary of what we found and what we'd fix. No obligation.</p>
+              </div>
+              <div class="stack-visual" aria-hidden="true">
+                <div class="mock-doc">
+                  <p class="mock-title">Health Check summary</p>
+                  <p class="mock-row good"><b>✓</b> What's working</p>
+                  <p class="mock-row warn"><b>!</b> Where time and money leak</p>
+                  <p class="mock-row next"><b>→</b> What we'd fix first</p>
+                  <span class="mock-line"></span><span class="mock-line short"></span>
+                </div>
+              </div>
+            </div>
           </li>
-          <li class="step card">
-            <span class="num" aria-hidden="true">2</span>
-            <h3>Build</h3>
-            <p>We set up the tools and dashboard the Health Check identified, train you to use them and hand everything over. Fixed price, agreed upfront.</p>
+          <li class="stack-item" style="--i:1">
+            <div class="stack-card s2">
+              <div class="stack-text">
+                <span class="stack-num">02</span>
+                <h3>Build</h3>
+                <p>We set up the tools and dashboard the Health Check identified, train you to use them and hand everything over. Fixed price, agreed upfront.</p>
+              </div>
+              <div class="stack-visual" aria-hidden="true">
+                <div class="mock-table">
+                  <p class="mock-title">Stock tracker <span>example</span></p>
+                  <div class="tr th"><span>Item</span><span>Left</span><span>Status</span></div>
+                  <div class="tr"><span>Milk</span><span>12 L</span><span class="pill ok">OK</span></div>
+                  <div class="tr"><span>Coffee beans</span><span>2 kg</span><span class="pill low">Reorder</span></div>
+                  <div class="tr"><span>Cups</span><span>340</span><span class="pill ok">OK</span></div>
+                </div>
+              </div>
+            </div>
           </li>
-          <li class="step card">
-            <span class="num" aria-hidden="true">3</span>
-            <h3>Partner <span class="tag">Optional</span></h3>
-            <p>Around 3 months of monthly check-ins. We review your numbers together, adjust things and help you act on them.</p>
+          <li class="stack-item" style="--i:2">
+            <div class="stack-card s3">
+              <div class="stack-text">
+                <span class="stack-num">03</span>
+                <h3>Partner <span class="tag">Optional</span></h3>
+                <p>Around 3 months of monthly check-ins. We review your numbers together, adjust things and help you act on them.</p>
+              </div>
+              <div class="stack-visual" aria-hidden="true">
+                <div class="mock-timeline">
+                  <div class="tl"><span class="dot"></span><b>Month 1</b><span>Review the numbers</span></div>
+                  <div class="tl"><span class="dot"></span><b>Month 2</b><span>Adjust what isn't working</span></div>
+                  <div class="tl"><span class="dot"></span><b>Month 3</b><span>Act, then run it yourself</span></div>
+                </div>
+              </div>
+            </div>
           </li>
         </ol>
         <p style="margin-top:28px"><a class="btn" href="contact.html">Book a free Health Check</a></p>
@@ -247,7 +287,7 @@
     </section>
 
     <!-- Sustainability -->
-    <section id="lasting" class="dark">
+    <section id="lasting" class="dark" data-glow>
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">After we leave</p>
@@ -364,6 +404,7 @@
       </span>
     </div>
   </footer>
+  <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="assets/site.js" defer></script>
 </body>
 </html>
