@@ -13,6 +13,7 @@
   <meta name="theme-color" content="#0f6e63">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.className += " js";</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,27 +37,99 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">For small businesses in the UK and India</p>
-        <h1>See how your business is really doing.</h1>
-        <p class="lead">We help small businesses track what matters, fix what slows them down, and make decisions on real numbers, not guesswork.</p>
-        <div class="hero-actions">
-          <a class="btn" href="contact.html">Book a free Health Check</a>
-          <a class="btn btn-ghost" href="#how">How it works</a>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">For small businesses in the UK and India</p>
+          <h1>See how your business is really doing.</h1>
+          <p class="lead">We help small businesses track what matters, fix what slows them down, and make decisions on real numbers, not guesswork.</p>
+          <div class="hero-actions">
+            <a class="btn" href="contact.html">Book a free Health Check</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </div>
+          <p class="hero-note">Free, 60 to 90 minutes, no obligation.</p>
+          <ul class="audience" aria-label="Who we work with">
+            <li>Shops</li><li>Cafes</li><li>Homestays</li><li>Salons</li><li>Small service firms</li><li>Solo founders</li>
+          </ul>
         </div>
-        <p class="hero-note">Free, 60 to 90 minutes, no obligation.</p>
-        <ul class="audience" aria-label="Who we work with">
-          <li>Shops</li><li>Cafes</li><li>Homestays</li><li>Salons</li><li>Small service firms</li><li>Solo founders</li>
-        </ul>
+
+        <!-- Before / after demo. Sample data for a made-up cafe, not a real client. -->
+        <div class="demo" id="demo" aria-label="Example: a cafe before and after Visionize">
+          <div class="demo-top">
+            <span class="demo-title">Sample café, this week</span>
+            <div class="toggle" role="tablist" aria-label="Show before or after">
+              <button type="button" role="tab" id="tab-before" aria-controls="panel-before" aria-selected="true" data-view="before">Before</button>
+              <button type="button" role="tab" id="tab-after" aria-controls="panel-after" aria-selected="false" data-view="after">After</button>
+            </div>
+          </div>
+          <div class="demo-body">
+            <div class="view view-before is-active" id="panel-before" role="tabpanel" aria-labelledby="tab-before">
+              <div class="chat">
+                <p class="bubble in">Did anyone order milk for Saturday?</p>
+                <p class="bubble out">I thought you did 😬</p>
+                <p class="bubble in">How much did we make last week?</p>
+                <p class="bubble out">Not sure, it's in the book somewhere. 1,240? Or 1,420?</p>
+                <p class="bubble in">Tuesday felt really quiet again…</p>
+              </div>
+              <p class="note-scrap">Card machine + cash + delivery app… add it all up later?</p>
+            </div>
+            <div class="view view-after" id="panel-after" role="tabpanel" aria-labelledby="tab-after">
+              <div class="kpis">
+                <div class="kpi"><span class="kpi-label">Sales this week</span><span class="kpi-value">£4,860</span><span class="kpi-delta">▲ 8% on last week</span></div>
+                <div class="kpi"><span class="kpi-label">Avg spend</span><span class="kpi-value">£7.40</span><span class="kpi-delta">per customer</span></div>
+                <div class="kpi"><span class="kpi-label">Regulars</span><span class="kpi-value">41%</span><span class="kpi-delta">of customers</span></div>
+              </div>
+              <div class="chart-wrap">
+                <p class="chart-title">Sales by day</p>
+                <div class="chart" id="sales-chart" role="img" aria-label="Sales by day: Mon £520, Tue £310, Wed £610, Thu £680, Fri £890, Sat £1,120, Sun £730."></div>
+                <div class="chart-tip" id="chart-tip" hidden></div>
+              </div>
+              <p class="insight"><strong>What to do:</strong> Tuesday is your quietest day by far. Try a Tuesday offer for regulars, or shorter hours.</p>
+            </div>
+          </div>
+          <p class="demo-note">Example with made-up numbers. Yours would use your real sales.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Problem -->
+    <!-- Clarity: what we are and aren't -->
     <section class="alt">
       <div class="wrap">
         <div class="section-head">
-          <h2>Running on gut feeling, spreadsheets or WhatsApp?</h2>
-          <p class="lead">That's how most small businesses start, and it works until it doesn't. Orders get missed, stock runs out, and it's hard to say which month was actually good. We help you see the numbers clearly and get hours back each week.</p>
+          <p class="eyebrow">To be clear</p>
+          <h2>We don't run your business. We help you run it better.</h2>
+          <p class="lead">Running on gut feeling, spreadsheets or WhatsApp works until it doesn't. Orders get missed, stock runs out, and it's hard to say which month was actually good. You stay in charge; we give you clearer numbers and simpler tools.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card not-card">
+            <h3><span class="x" aria-hidden="true">✕</span> Not a web design agency</h3>
+            <p>We don't build websites. We work on what happens behind the counter: orders, bookings, stock, money in and out.</p>
+          </div>
+          <div class="card not-card">
+            <h3><span class="x" aria-hidden="true">✕</span> Not a takeover</h3>
+            <p>We don't manage your staff or make decisions for you. You know your customers; we help you see what's working.</p>
+          </div>
+          <div class="card not-card">
+            <h3><span class="x" aria-hidden="true">✕</span> Not a software sale</h3>
+            <p>We don't push expensive apps. We start with the tools you already use, like Excel, Google Sheets or WhatsApp.</p>
+          </div>
+        </div>
+        <div class="split">
+          <div>
+            <h3>You keep doing</h3>
+            <ul class="checks">
+              <li>Serving your customers</li>
+              <li>Making the decisions</li>
+              <li>Running the day</li>
+            </ul>
+          </div>
+          <div>
+            <h3>We take on</h3>
+            <ul class="checks">
+              <li>Finding where time and money leak</li>
+              <li>Building the trackers and dashboards</li>
+              <li>Showing you how to use them</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -94,8 +167,59 @@
       </div>
     </section>
 
+    <!-- Admin cost calculator -->
+    <section id="calculator" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Try it</p>
+          <h2>How much time does admin really cost you?</h2>
+          <p class="lead">Move the sliders to match a normal week. It's a rough guide, worked out only from what you enter.</p>
+        </div>
+        <div class="calc card" id="calc">
+          <div class="calc-inputs">
+            <div class="slider">
+              <label for="s-orders">Taking bookings and orders by hand <output for="s-orders" data-out="s-orders">3 h</output></label>
+              <input type="range" id="s-orders" min="0" max="15" step="0.5" value="3">
+            </div>
+            <div class="slider">
+              <label for="s-stock">Counting stock and reordering <output for="s-stock" data-out="s-stock">2 h</output></label>
+              <input type="range" id="s-stock" min="0" max="15" step="0.5" value="2">
+            </div>
+            <div class="slider">
+              <label for="s-money">Chasing payments, copying receipts <output for="s-money" data-out="s-money">2 h</output></label>
+              <input type="range" id="s-money" min="0" max="15" step="0.5" value="2">
+            </div>
+            <div class="slider">
+              <label for="s-report">Working out how the week went <output for="s-report" data-out="s-report">1 h</output></label>
+              <input type="range" id="s-report" min="0" max="15" step="0.5" value="1">
+            </div>
+            <div class="rate">
+              <label for="rate">What's an hour of your time worth?</label>
+              <div class="rate-row">
+                <div class="toggle small" role="group" aria-label="Currency">
+                  <button type="button" data-cur="GBP" aria-pressed="true">£</button>
+                  <button type="button" data-cur="INR" aria-pressed="false">₹</button>
+                </div>
+                <input type="number" id="rate" min="0" step="1" value="15" inputmode="numeric">
+                <span class="muted">per hour</span>
+              </div>
+            </div>
+          </div>
+          <div class="calc-result" aria-live="polite">
+            <p class="calc-label">Every year, that's</p>
+            <p class="calc-big"><span id="r-hours">416</span> hours</p>
+            <p class="calc-sub">about <strong id="r-days">52</strong> full working days</p>
+            <p class="calc-big money" id="r-money">£6,240</p>
+            <p class="calc-sub">of your time spent on admin</p>
+            <p class="calc-cta-text">The free Health Check shows how much of that you could get back, and what it would take.</p>
+            <a class="btn" href="contact.html">Book a free Health Check</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- How we work -->
-    <section id="how" class="alt">
+    <section id="how">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">How we work</p>
@@ -120,6 +244,39 @@
           </li>
         </ol>
         <p style="margin-top:28px"><a class="btn" href="contact.html">Book a free Health Check</a></p>
+      </div>
+    </section>
+
+    <!-- Sustainability -->
+    <section id="lasting" class="dark">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">After we leave</p>
+          <h2>Built to keep working without us</h2>
+          <p class="lead">A tool you stop using is worth nothing. So everything we build is designed for you and your team to run on your own, long after the project ends.</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="pillar">
+            <span class="pillar-num">01</span>
+            <h3>You own it</h3>
+            <p>Every file, sheet and dashboard lives in your accounts. No lock-in, no hostage logins.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">02</span>
+            <h3>Built on what you know</h3>
+            <p>Excel, Google Sheets, Power BI, the phone you already use. Nothing your team has to learn from scratch.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">03</span>
+            <h3>Low running costs</h3>
+            <p>We only suggest a paid app when it clearly pays for itself, and we tell you the monthly cost upfront.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">04</span>
+            <h3>Trained and documented</h3>
+            <p>We train you and your team, and leave a simple guide, so it keeps going even if staff change.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -153,7 +310,6 @@
               <li><strong>We start with your problem, not with software.</strong> If a better spreadsheet does the job, that's what we'll suggest.</li>
               <li><strong>Your data stays private.</strong> We only use what we need and never share it.</li>
               <li><strong>Clear prices.</strong> The Health Check is free and the Build is a fixed price agreed before we start.</li>
-              <li><strong>You own it.</strong> We train you and hand everything over, so you're not tied to us.</li>
             </ul>
           </div>
         </div>

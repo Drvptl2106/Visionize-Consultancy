@@ -4,7 +4,7 @@ A plain static site: no build step, no framework, no tracking. About 20 KB in to
 
 | File | What |
 |---|---|
-| `index.html` | Home: hero, services, how we work, why us, testimonials (placeholders), call to action |
+| `index.html` | Home: hero with before/after demo, what we are/aren't, services, admin cost calculator (£/₹), how we work, built to last, why us, testimonials (placeholders), call to action |
 | `contact.html` | Contact form + email + booking link |
 | `privacy.html` | Short privacy notice (UK GDPR / India DPDP Act) |
 | `assets/styles.css` | All styles (mobile-first) |
