@@ -29,7 +29,7 @@
         <a class="link" href="#services">What we do</a>
         <a class="link" href="#how">How we work</a>
         <a class="link" href="#why">Why us</a>
-        <a class="btn btn-small" href="contact.html">Book a free Health Check</a>
+        <a class="btn btn-small" href="contact.html"><span data-v="general admin numbers">Book a free Health Check</span><span data-v="social">Free page review</span></a>
       </nav>
     </div>
   </header>
@@ -40,17 +40,41 @@
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">For small businesses in the UK and India</p>
-          <h1>See how your business is <span class="hl">really</span> doing.</h1>
-          <p class="lead">We help small businesses track what matters, fix what slows them down, and make decisions on real numbers, not guesswork.</p>
+          <h1>
+            <span data-v="general numbers">See how your business is <span class="hl">really</span> doing.</span>
+            <span data-v="social">Grow your page on <span class="hl">autopilot</span>, and see what works.</span>
+            <span data-v="admin">Less time on <span class="hl">admin</span>. More time on customers.</span>
+          </h1>
+          <p class="lead">
+            <span data-v="general">We help small businesses automate the busywork, track what matters, and make decisions on real numbers, not guesswork.</span>
+            <span data-v="social">We set up posting and reply tools for your social media, then show you which posts actually bring people in.</span>
+            <span data-v="admin">We turn orders, bookings and stock kept in WhatsApp and notebooks into simple tools that run themselves.</span>
+            <span data-v="numbers">We pull your sales, costs and customers into one clear dashboard, so you know what's working every week.</span>
+          </p>
+
+          <div class="picker" role="group" aria-labelledby="picker-q">
+            <p class="picker-q" id="picker-q">What do you need help with?</p>
+            <div class="chips">
+              <button type="button" class="chip" data-pick="social" aria-pressed="false">Grow my social media</button>
+              <button type="button" class="chip" data-pick="admin" aria-pressed="false">Save time on admin</button>
+              <button type="button" class="chip" data-pick="numbers" aria-pressed="false">Understand my numbers</button>
+              <button type="button" class="chip" data-pick="general" aria-pressed="false">Not sure yet</button>
+            </div>
+            <p class="picker-note" aria-live="polite"></p>
+          </div>
+
           <div class="hero-actions">
-            <a class="btn" href="contact.html">Book a free Health Check</a>
+            <a class="btn" href="contact.html" data-cta>
+              <span data-v="general admin numbers">Book a free Health Check</span>
+              <span data-v="social">Get a free page review</span>
+            </a>
             <a class="btn btn-ghost" href="#how">How it works</a>
           </div>
-          <p class="hero-note">Free, 60 to 90 minutes, no obligation.</p>
+          <p class="hero-note">Free, no obligation.</p>
         </div>
 
         <!-- Before / after demo. Sample data for a made-up cafe, not a real client. -->
-        <div class="demo" id="demo" aria-label="Example: a cafe before and after Visionize">
+        <div class="demo" id="demo" data-v="general admin numbers" aria-label="Example: a cafe before and after Visionize">
           <div class="demo-top">
             <span class="demo-title">Sample café, this week</span>
             <div class="toggle" role="tablist" aria-label="Show before or after">
@@ -78,12 +102,49 @@
               <div class="chart-wrap">
                 <p class="chart-title">Sales by day</p>
                 <div class="chart" id="sales-chart" role="img" aria-label="Sales by day: Mon £520, Tue £310, Wed £610, Thu £680, Fri £890, Sat £1,120, Sun £730."></div>
-                <div class="chart-tip" id="chart-tip" hidden></div>
+                <div class="chart-tip" hidden></div>
               </div>
               <p class="insight"><strong>What to do:</strong> Tuesday is your quietest day by far. Try a Tuesday offer for regulars, or shorter hours.</p>
             </div>
           </div>
           <p class="demo-note">Example with made-up numbers. Yours would use your real sales.</p>
+        </div>
+
+        <!-- Social before / after. Sample data for a made-up page, not a real client. -->
+        <div class="demo" data-v="social" aria-label="Example: a social media page before and after Visionize">
+          <div class="demo-top">
+            <span class="demo-title">Sample page, this month</span>
+            <div class="toggle" role="tablist" aria-label="Show before or after">
+              <button type="button" role="tab" id="tab-sbefore" aria-controls="panel-sbefore" aria-selected="true" data-view="before">Before</button>
+              <button type="button" role="tab" id="tab-safter" aria-controls="panel-safter" aria-selected="false" data-view="after">After</button>
+            </div>
+          </div>
+          <div class="demo-body">
+            <div class="view view-before is-active" id="panel-sbefore" role="tabpanel" aria-labelledby="tab-sbefore">
+              <div class="chat">
+                <p class="bubble in">Did we post anything yesterday?</p>
+                <p class="bubble out">No, forgot again 😬</p>
+                <p class="bubble in">40 comments waiting for a reply…</p>
+                <p class="bubble out">Which posts even bring people to the group?</p>
+                <p class="bubble in">No idea. Followers just aren't moving.</p>
+              </div>
+              <p class="note-scrap">Post when there's time, reply when there's time, guess the rest.</p>
+            </div>
+            <div class="view view-after" id="panel-safter" role="tabpanel" aria-labelledby="tab-safter">
+              <div class="kpis">
+                <div class="kpi"><span class="kpi-label">Posts sent</span><span class="kpi-value">240</span><span class="kpi-delta">every 3 hours</span></div>
+                <div class="kpi"><span class="kpi-label">Link clicks</span><span class="kpi-value">1,180</span><span class="kpi-delta">▲ 3x last month</span></div>
+                <div class="kpi"><span class="kpi-label">New members</span><span class="kpi-value">+212</span><span class="kpi-delta">in your group</span></div>
+              </div>
+              <div class="chart-wrap">
+                <p class="chart-title">Link clicks by type of post</p>
+                <div class="chart" id="social-chart" role="img" aria-label="Link clicks by type of post: Tips 310, Memes 120, Polls 240, News 170, Giveaways 340."></div>
+                <div class="chart-tip" hidden></div>
+              </div>
+              <p class="insight"><strong>What to do:</strong> Giveaways and tips bring the most people across. Memes get likes but few clicks, so post fewer of them.</p>
+            </div>
+          </div>
+          <p class="demo-note">Example with made-up numbers. Yours would use your real page.</p>
         </div>
       </div>
     </section>
@@ -141,36 +202,91 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">What we do</p>
-          <h2>Three ways we help</h2>
+          <h2>
+            <span data-v="general">Four ways we help</span>
+            <span data-v="social admin numbers">Four ways we help. Here's where we'd start with you.</span>
+          </h2>
+          <p class="lead">Most clients start with one and add the rest as they grow: automate the busywork, measure what happens, then improve on real numbers.</p>
         </div>
-        <div class="grid grid-3">
-          <article class="card">
+        <div class="grid services">
+          <article class="card svc" data-for="social">
+            <span class="fit">Best fit for you</span>
             <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3l3-7 4 14 3-7h3"/></svg>
             </div>
-            <h3>Process review</h3>
-            <p>We look at how your business runs day to day and find where time and money leak.</p>
+            <h3>Social media automation</h3>
+            <p>Posts that go out on schedule, replies drafted for you to approve in one tap, and your links in the right places. Set up within each platform's rules, so your account stays safe.</p>
           </article>
-          <article class="card">
+          <article class="card svc" data-for="admin">
+            <span class="fit">Best fit for you</span>
             <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>
             </div>
-            <h3>Simple tools</h3>
-            <p>Trackers, booking or stock tools, and small automations (like scheduled social posts) built around how you already work.</p>
+            <h3>Simple admin tools</h3>
+            <p>Trackers for orders, bookings and stock, and small automations, built around the tools you already use, like Google Sheets or WhatsApp.</p>
           </article>
-          <article class="card">
+          <article class="card svc" data-for="numbers">
+            <span class="fit">Best fit for you</span>
             <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
             </div>
-            <h3>Dashboards</h3>
-            <p>Your sales, costs and customers in one clear view you'll actually check every week, in Power BI or Excel.</p>
+            <h3>Dashboards and analytics</h3>
+            <p>Sales, costs, customers or social media results in one clear view you'll actually check every week, in Power BI, Looker Studio or Excel.</p>
+          </article>
+          <article class="card svc" data-for="general">
+            <span class="fit">Best fit for you</span>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            </div>
+            <h3>Business review</h3>
+            <p>We look at how your business runs day to day, find where time and money leak, and give you a plan for what to fix first.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- Social media: shown when the visitor picks "Grow my social media" -->
+    <section id="social" class="alt" data-v="social">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Social media</p>
+          <h2>From posting to proof</h2>
+          <p class="lead">Automation saves you time. Measuring it tells you whether it's working. We do both, so you're never guessing.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <span class="stack-num">01</span>
+            <h3>Automate</h3>
+            <ul class="checks">
+              <li>Posts scheduled from a simple sheet you can edit</li>
+              <li>New posts drafted in your voice, approved a week at a time</li>
+              <li>Replies drafted for you to approve with one tap</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="stack-num">02</span>
+            <h3>Measure</h3>
+            <ul class="checks">
+              <li>Tracked links, so you see what each post brings in</li>
+              <li>A one-page dashboard: posts, clicks, new followers and members</li>
+              <li>Built on free tools, in your own accounts</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="stack-num">03</span>
+            <h3>Improve</h3>
+            <ul class="checks">
+              <li>A short monthly report: what worked, what didn't</li>
+              <li>We adjust the plan as the numbers come in</li>
+              <li>Own it outright, or let us run it for you</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Admin cost calculator -->
-    <section id="calculator" class="alt">
+    <section id="calculator" class="alt" data-v="general admin numbers">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Try it</p>
@@ -233,8 +349,9 @@
             <div class="stack-card s1">
               <div class="stack-text">
                 <span class="stack-num">01</span>
-                <h3>Free Business Health Check</h3>
-                <p>A 60 to 90 minute session, plus a one-page summary of what we found and what we'd fix. No obligation.</p>
+                <h3><span data-v="general admin numbers">Free Business Health Check</span><span data-v="social">Free page review</span></h3>
+                <p data-v="general admin numbers">A 60 to 90 minute session, plus a one-page summary of what we found and what we'd fix. No obligation.</p>
+                <p data-v="social">We look at your page, what you post and when, and where your followers drop off. You get a one-page summary of what we'd automate and measure first. No obligation.</p>
                 <p class="deliv"><strong>You get:</strong> a one-page summary, your top 3 fixes, and a rough price for the Build if you want it.</p>
               </div>
               <div class="stack-visual" aria-hidden="true">

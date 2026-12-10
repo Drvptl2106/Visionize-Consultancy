@@ -5,6 +5,9 @@
 
   var form = document.getElementById('contact-form');
   if (!form) return;
+  var topic = document.getElementById('topic');
+  var pre = { social: 'Social media', admin: 'Admin', numbers: 'Numbers' }[new URLSearchParams(location.search).get('for')];
+  if (topic && pre) topic.value = pre;
   var status = document.getElementById('form-status');
 
   function show(msg, ok) {
@@ -33,6 +36,7 @@
         '\nBusiness: ' + data.get('business') +
         '\nEmail: ' + data.get('email') +
         '\nPhone/WhatsApp: ' + (data.get('phone') || '-') +
+        '\nHelp with: ' + (data.get('topic') || '-') +
         '\n\nWhat is slowing my business down:\n' + data.get('message');
       window.location.href = 'mailto:' + to +
         '?subject=' + encodeURIComponent('Free Health Check: ' + data.get('business')) +
@@ -60,11 +64,9 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- Sales chart (sample data for a made-up cafe) ---
-  var chartEl = document.getElementById('sales-chart');
-  if (chartEl) {
-    var data = [['Mon', 520], ['Tue', 310], ['Wed', 610], ['Thu', 680], ['Fri', 890], ['Sat', 1120], ['Sun', 730]];
-    var W = 320, H = 150, top = 22, base = 122, max = 1200, band = W / data.length, bw = 24, r = 4;
+  // --- Bar charts (sample data, not real clients) ---
+  function drawChart(chartEl, data, max, fmt, best, worst) {
+    var W = 320, H = 150, top = 22, base = 122, band = W / data.length, bw = 24, r = 4;
     var ns = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
@@ -77,7 +79,7 @@
       return e;
     }
     el('line', { x1: 0, x2: W, y1: base, y2: base, 'class': 'baseline' });
-    var tip = document.getElementById('chart-tip');
+    var tip = chartEl.parentNode.querySelector('.chart-tip');
     data.forEach(function (d, i) {
       var h = (d[1] / max) * (base - top);
       var x = i * band + (band - bw) / 2, y = base - h;
@@ -86,13 +88,13 @@
       var bar = el('path', { d: path, 'class': 'bar' });
       bar.style.transitionDelay = (i * 60) + 'ms';
       el('text', { x: x + bw / 2, y: base + 16, 'text-anchor': 'middle', 'class': 'axis-label' }, d[0]);
-      if (d[0] === 'Tue') el('text', { x: x + bw / 2, y: y - 6, 'text-anchor': 'middle', 'class': 'annot' }, 'Quietest');
-      if (d[0] === 'Sat') el('text', { x: x + bw / 2, y: y - 6, 'text-anchor': 'middle', 'class': 'annot' }, 'Best');
+      if (d[0] === worst) el('text', { x: x + bw / 2, y: y - 6, 'text-anchor': 'middle', 'class': 'annot' }, 'Lowest');
+      if (d[0] === best) el('text', { x: x + bw / 2, y: y - 6, 'text-anchor': 'middle', 'class': 'annot' }, 'Best');
       var hit = el('rect', { x: i * band, y: 0, width: band, height: base, 'class': 'hit' });
       function show() {
         bar.classList.add('hover');
         var box = svg.getBoundingClientRect(), k = box.width / W;
-        tip.textContent = d[0] + ': £' + d[1].toLocaleString('en-GB');
+        tip.textContent = d[0] + ': ' + fmt(d[1]);
         tip.style.left = ((x + bw / 2) * k) + 'px';
         tip.style.top = (y * k + chartEl.offsetTop) + 'px';
         tip.hidden = false;
@@ -104,17 +106,24 @@
     });
     chartEl.appendChild(svg);
   }
+  var salesEl = document.getElementById('sales-chart');
+  if (salesEl) drawChart(salesEl,
+    [['Mon', 520], ['Tue', 310], ['Wed', 610], ['Thu', 680], ['Fri', 890], ['Sat', 1120], ['Sun', 730]],
+    1200, function (v) { return '£' + v.toLocaleString('en-GB'); }, 'Sat', 'Tue');
+  var socialEl = document.getElementById('social-chart');
+  if (socialEl) drawChart(socialEl,
+    [['Tips', 310], ['Memes', 120], ['Polls', 240], ['News', 170], ['Giveaways', 340]],
+    380, function (v) { return v + ' clicks'; }, 'Giveaways', 'Memes');
 
-  // --- Before / after toggle, auto-plays once when the demo is on screen ---
-  var demo = document.getElementById('demo');
-  if (demo) {
+  // --- Before / after toggles, each auto-plays once when it comes on screen ---
+  document.querySelectorAll('.demo').forEach(function (demo) {
     var tabs = demo.querySelectorAll('[data-view]');
     var touched = false;
     function setView(v) {
       tabs.forEach(function (t) {
         var on = t.getAttribute('data-view') === v;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
-        document.getElementById('panel-' + t.getAttribute('data-view')).classList.toggle('is-active', on);
+        document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-active', on);
       });
     }
     tabs.forEach(function (t) {
@@ -127,6 +136,40 @@
       }, { threshold: 0.4 });
       io.observe(demo);
     } else { autoplay(); }
+  });
+
+  // --- "What do you need help with?" picker ---
+  // Each answer has its own link (?for=social) so a version can be shared directly.
+  var chips = document.querySelectorAll('[data-pick]');
+  if (chips.length) {
+    var paths = { social: 'social media', admin: 'admin', numbers: 'your numbers', general: '' };
+    var note = document.querySelector('.picker-note');
+    function apply(path, animate) {
+      if (!paths.hasOwnProperty(path)) path = '';
+      if (path) document.documentElement.setAttribute('data-path', path);
+      else document.documentElement.removeAttribute('data-path');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-pick') === path ? 'true' : 'false'); });
+      if (note) note.textContent = path && path !== 'general' ? 'Showing how we help with ' + paths[path] + '. Scroll down to see it.' : (path ? 'Showing everything we do.' : '');
+      document.querySelectorAll('a[href^="contact.html"]').forEach(function (a) {
+        a.setAttribute('href', 'contact.html' + (path && path !== 'general' ? '?for=' + path : ''));
+      });
+      if (animate && !reduce) {
+        document.querySelectorAll('[data-v], .svc').forEach(function (e) {
+          if (e.offsetParent === null) return;
+          e.classList.remove('path-swap'); void e.offsetWidth; e.classList.add('path-swap');
+        });
+      }
+    }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var path = c.getAttribute('data-pick');
+        apply(path, true);
+        var url = new URL(location.href);
+        if (path === 'general') url.searchParams.delete('for'); else url.searchParams.set('for', path);
+        history.replaceState(null, '', url);
+      });
+    });
+    apply(new URLSearchParams(location.search).get('for') || '', false);
   }
 
   // --- Admin cost calculator ---
