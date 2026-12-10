@@ -1,3 +1,24 @@
+// ===== Dark mode toggle (the starting theme is set in each page's <head>) =====
+(function () {
+  var root = document.documentElement;
+  function label() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+  });
+  label();
+})();
+
 // Visionize: tiny script. Footer year + contact form handling.
 (function () {
   var year = String(new Date().getFullYear());

@@ -11,9 +11,12 @@
   <meta property="og:description" content="Simple trackers, tools and dashboards for small businesses. Start with a free Business Health Check.">
   <meta property="og:url" content="https://visionize.dhruvpatil.co.uk/">
   <meta name="theme-color" content="#fc6704">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
-  <script>document.documentElement.className += " js";</script>
+  <script>document.documentElement.className += " js";
+try { var t = localStorage.getItem("theme"); } catch (e) {}
+document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));</script>
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
@@ -30,6 +33,10 @@
         <a class="link" href="#how">How we work</a>
         <a class="link" href="#why">Why us</a>
         <a class="btn btn-small" href="contact.html"><span data-v="general admin numbers">Book a free Health Check</span><span data-v="social">Free page review</span></a>
+        <button type="button" class="theme-toggle" aria-label="Switch to dark mode" data-theme-toggle>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -444,30 +451,55 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Why us</p>
-          <h2>Real skills, plain advice</h2>
+          <h2>Three skills. One team.</h2>
+          <p class="lead">Most small businesses end up with a data person, a consultant and a social media agency, all working separately. Our data, business and social media analysts work together on your business, so you get everything in one place, for a fraction of the cost of three.</p>
         </div>
-        <div class="grid grid-2">
-          <div class="card">
-            <div class="founder">
-              <div class="photo" aria-hidden="true">DP</div>
-              <div>
-                <h3>Founded by Dhruv Patil</h3>
-                <p>MSc Business Analytics (Distinction), Newcastle University. BSc Data Science.</p>
-              </div>
+
+        <div class="grid trio">
+          <article class="role card">
+            <div class="role-art" aria-hidden="true">
+              <svg viewBox="0 0 120 80" fill="none"><rect x="8" y="50" width="16" height="22" rx="3" class="f2"/><rect x="32" y="36" width="16" height="36" rx="3" class="f2"/><rect x="56" y="22" width="16" height="50" rx="3" class="f1"/><rect x="80" y="30" width="16" height="42" rx="3" class="f2"/><path d="M8 40 L40 26 L64 12 L96 18" class="s1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="12" r="4" class="f1"/></svg>
             </div>
-            <h3 style="margin-top:20px">Real experience</h3>
-            <ul class="checks">
-              <li>Built a client's data pipeline and Power BI dashboards.</li>
-              <li>Analysis for a national study recognised by NITI Aayog (Government of India).</li>
-              <li>Built and piloted a live tool with a 15 person contact centre team, and learned why adoption matters as much as the tool.</li>
-            </ul>
-          </div>
+            <h3>Data analysts</h3>
+            <p>Bring your numbers together from tills, sheets and apps, and turn them into dashboards you'll actually check.</p>
+          </article>
+          <article class="role card">
+            <div class="role-art" aria-hidden="true">
+              <svg viewBox="0 0 120 80" fill="none"><rect x="10" y="10" width="34" height="20" rx="5" class="f2"/><rect x="76" y="10" width="34" height="20" rx="5" class="f2"/><rect x="43" y="50" width="34" height="20" rx="5" class="f1"/><path d="M27 30 V40 H60 V50 M93 30 V40 H60" class="s1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Business analysts</h3>
+            <p>Map how your business runs, find where time and money leak, and decide what to fix first.</p>
+          </article>
+          <article class="role card">
+            <div class="role-art" aria-hidden="true">
+              <svg viewBox="0 0 120 80" fill="none"><rect x="14" y="8" width="56" height="64" rx="8" class="f2"/><rect x="22" y="18" width="40" height="22" rx="4" class="f1"/><rect x="22" y="46" width="30" height="5" rx="2.5" class="f3"/><rect x="22" y="56" width="22" height="5" rx="2.5" class="f3"/><path d="M80 52 l10 -10 l8 8 l14 -18" class="s1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 32 h8 v8" class="s1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Social media analysts</h3>
+            <p>Automate your posting and replies, then track which posts bring customers in, not just likes.</p>
+          </article>
+        </div>
+
+        <div class="team-row">
+          <figure class="team-figure">
+            <picture>
+              <source srcset="assets/team/team.webp" type="image/webp">
+              <img class="team-photo" src="assets/team/team.jpg" width="1200" height="684" loading="lazy" alt="Three members of the Visionize team smiling on a sunny day by the sea">
+            </picture>
+          </figure>
           <div class="card">
             <h3>How we're different</h3>
             <ul class="checks">
+              <li><strong>One team, not three suppliers.</strong> The person who builds your dashboard talks to the person running your social media.</li>
               <li><strong>We start with your problem, not with software.</strong> If a better spreadsheet does the job, that's what we'll suggest.</li>
+              <li><strong>Clear prices.</strong> The first check is free and every build is a fixed price agreed before we start.</li>
               <li><strong>Your data stays private.</strong> We only use what we need and never share it.</li>
-              <li><strong>Clear prices.</strong> The Health Check is free and the Build is a fixed price agreed before we start.</li>
+            </ul>
+            <h3 style="margin-top:20px">Experience across the team</h3>
+            <ul class="checks">
+              <li>Built a client's data pipeline and Power BI dashboards.</li>
+              <li>Analysis for a national study recognised by NITI Aayog (Government of India).</li>
+              <li>Built and piloted a live tool with a 15 person contact centre team.</li>
+              <li>Masters level training in business analytics.</li>
             </ul>
           </div>
         </div>
