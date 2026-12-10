@@ -561,3 +561,8 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 .js .team-poster.in .swoosh path { stroke-dashoffset: 0; }
 @media (max-width: 600px) { .team-poster { aspect-ratio: 3 / 4; } .team-poster .spark-l { left: 4%; } .team-poster .spark-r { right: 4%; } }
 @media (prefers-reduced-motion: reduce) { .js .team-poster .swoosh path { stroke-dashoffset: 0; transition: none; } }
+
+/* ===== One-line ownership band ===== */
+.own-band { padding: 72px 0; text-align: center; }
+.own-line { margin: 0 auto; max-width: 22em; font-size: clamp(1.6rem, 4.2vw, 2.6rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+.hl-dark { color: var(--brand); }
