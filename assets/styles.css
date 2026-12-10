@@ -527,7 +527,6 @@ html[data-theme="dark"] .dark, html[data-theme="dark"] .marquee { border-block: 
 html[data-theme="dark"] .cta-band { color: var(--on-brand); }
 html[data-theme="dark"] .cta-band h2, html[data-theme="dark"] .cta-band .lead { color: var(--on-brand); }
 html[data-theme="dark"] .mock-timeline { background: #0b0908; }
-html[data-theme="dark"] img.team-photo { filter: brightness(.92); }
 
 .theme-toggle {
   display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
@@ -539,19 +538,26 @@ html[data-theme="dark"] img.team-photo { filter: brightness(.92); }
 html[data-theme="dark"] .theme-toggle .sun { display: none; }
 html[data-theme="dark"] .theme-toggle .moon { display: block; }
 
-/* ===== Why us: three roles + team photo ===== */
-.trio { grid-template-columns: 1fr; }
-@media (min-width: 820px) { .trio { grid-template-columns: repeat(3, 1fr); } }
-.role { position: relative; overflow: hidden; }
-.role-art { background: var(--soft); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
-.role-art svg { width: 100%; height: 96px; }
-.role-art .f1 { fill: var(--brand); } .role-art .f2 { fill: var(--accent-soft); stroke: var(--brand); stroke-width: 1.5; } .role-art .f3 { fill: var(--line); }
-.role-art .s1 { stroke: var(--ink); }
-.trio .role:nth-child(2) .role-art { transition-delay: .08s; }
-.role:hover .role-art svg { transform: translateY(-3px); }
-.role-art svg { transition: transform .35s ease; }
-.team-row { display: grid; gap: 16px; margin-top: 16px; align-items: stretch; }
-@media (min-width: 900px) { .team-row { grid-template-columns: 1.1fr 1fr; } }
-.team-figure { margin: 0; border-radius: var(--radius); overflow: hidden; min-height: 280px; }
-.team-figure picture, .team-figure img { width: 100%; height: 100%; }
-.team-figure img { object-fit: cover; object-position: 50% 35%; }
+
+
+/* ===== Why us: team poster ===== */
+@font-face { font-family: "Caveat"; font-weight: 700; font-display: swap; src: url("fonts/caveat-latin-700-normal.woff2") format("woff2"); }
+.team-poster { position: relative; margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; }
+.team-poster picture, .team-poster img { width: 100%; height: 100%; }
+.team-poster img { object-fit: cover; object-position: 50% 100%; }
+.team-poster figcaption {
+  position: absolute; left: 0; right: 0; top: 6%;
+  display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff;
+  text-shadow: 0 2px 18px rgba(20,40,90,.35);
+}
+.team-poster .script { position: relative; font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 700; font-size: clamp(2.6rem, 8.5vw, 6rem); line-height: 1; letter-spacing: .01em; }
+.team-poster .swoosh { width: min(60%, 520px); height: 18px; margin-top: 2px; }
+.team-poster .swoosh path, .team-poster .spark path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+.team-poster .sub { margin-top: 14px; font-weight: 600; font-size: clamp(.95rem, 1.8vw, 1.2rem); letter-spacing: .02em; }
+.team-poster .spark { position: absolute; width: clamp(28px, 5vw, 56px); top: 2%; }
+.team-poster .spark-l { left: 11%; }
+.team-poster .spark-r { right: 11%; }
+.js .team-poster .swoosh path { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1s ease .3s; }
+.js .team-poster.in .swoosh path { stroke-dashoffset: 0; }
+@media (max-width: 600px) { .team-poster { aspect-ratio: 3 / 4; } .team-poster .spark-l { left: 4%; } .team-poster .spark-r { right: 4%; } }
+@media (prefers-reduced-motion: reduce) { .js .team-poster .swoosh path { stroke-dashoffset: 0; transition: none; } }

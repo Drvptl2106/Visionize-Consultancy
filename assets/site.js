@@ -233,7 +233,7 @@
 
   // --- Gentle reveal on scroll ---
   if ('IntersectionObserver' in window && !reduce) {
-    var items = document.querySelectorAll('main section:not(.hero) .section-head, main section:not(.hero) .card, .pillar, .split > div');
+    var items = document.querySelectorAll('main section:not(.hero) .section-head, main section:not(.hero) .card, .pillar, .split > div, .team-poster');
     var ro = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
