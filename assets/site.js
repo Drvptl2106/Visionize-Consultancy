@@ -349,3 +349,37 @@
     });
   });
 })();
+
+// ===== Clients: show the section once real clients are added; loop the logos; rotate quotes =====
+(function () {
+  var sec = document.getElementById('clients');
+  if (!sec) return;
+  var track = sec.querySelector('.logo-track');
+  var quotes = sec.querySelectorAll('.quote');
+  var logos = track ? track.querySelectorAll('li') : [];
+  if (!logos.length && !quotes.length) return; // nothing real yet: keep it hidden
+  sec.hidden = false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!logos.length) sec.querySelector('.logo-strip').hidden = true;
+  else if (!reduce) {
+    // Duplicate the logos so the strip loops without a gap
+    Array.prototype.forEach.call(logos, function (li) {
+      var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c);
+    });
+  }
+  if (quotes.length < 2) return;
+  var qt = sec.querySelector('.quote-track'), dots = sec.querySelector('.quote-dots'), i = 0, timer;
+  function go(n) {
+    i = (n + quotes.length) % quotes.length;
+    qt.style.transform = 'translateX(' + (-100 * i) + '%)';
+    dots.querySelectorAll('button').forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+  }
+  quotes.forEach(function (q, k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'Quote ' + (k + 1));
+    b.addEventListener('click', function () { clearInterval(timer); go(k); });
+    dots.appendChild(b);
+  });
+  go(0);
+  if (!reduce) timer = setInterval(function () { go(i + 1); }, 6000);
+})();
