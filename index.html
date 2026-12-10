@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#fc6704">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261210c">
   <script>document.documentElement.className += " js";
 try { var t = localStorage.getItem("theme"); } catch (e) {}
 document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));</script>
@@ -379,21 +379,17 @@ document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-c
 
     <!-- Why us: the real team photo, one line, nothing else -->
     <section id="why" class="why">
-      <div class="wrap">
         <figure class="team-poster">
           <picture>
             <source srcset="assets/team/team.webp" type="image/webp">
-            <img src="assets/team/team.jpg" width="1400" height="1050" loading="lazy" alt="Three members of the Visionize team smiling on a sunny day by the sea">
+            <img src="assets/team/team.jpg" width="1600" height="1664" loading="lazy" alt="Three members of the Visionize team smiling on a sunny day by the sea">
           </picture>
           <figcaption>
-            <svg class="spark spark-l" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 34 L10 12 M22 40 L4 36 M36 26 L34 4"/></svg>
-            <span class="script">3 experts. One place.</span>
+            <span class="script"><svg class="spark spark-l" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 34 L10 12 M22 40 L4 36 M36 26 L34 4"/></svg>3 experts. One place.<svg class="spark spark-r" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 34 L50 12 M38 40 L56 36 M24 26 L26 4"/></svg></span>
             <svg class="swoosh" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 16 C 120 4, 280 4, 394 12"/></svg>
-            <svg class="spark spark-r" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 34 L50 12 M38 40 L56 36 M24 26 L26 4"/></svg>
             <span class="sub">Data &nbsp;·&nbsp; Business &nbsp;·&nbsp; Social media</span>
           </figcaption>
         </figure>
-      </div>
     </section>
 
     <!-- Clients and testimonials. Stays hidden until real clients are added (with their permission).
@@ -450,6 +446,6 @@ document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-c
     </div>
   </footer>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/site.js" defer></script>
+  <script src="assets/site.js?v=20261210c" defer></script>
 </body>
 </html>

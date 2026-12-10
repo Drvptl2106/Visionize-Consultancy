@@ -542,11 +542,15 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 
 /* ===== Why us: team poster ===== */
 @font-face { font-family: "Caveat"; font-weight: 700; font-display: swap; src: url("fonts/caveat-latin-700-normal.woff2") format("woff2"); }
-.team-poster { position: relative; margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; }
+.why { padding: 0; }
+.team-poster { position: relative; margin: 0; overflow: hidden; height: clamp(560px, 60vw, 1000px); }
+.team-poster::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.team-poster::after { bottom: 0; height: 120px; background: linear-gradient(transparent, rgba(0,0,0,.25)); }
+.team-poster figcaption { z-index: 2; }
 .team-poster picture, .team-poster img { width: 100%; height: 100%; }
-.team-poster img { object-fit: cover; object-position: 50% 100%; }
+.team-poster img { object-fit: cover; object-position: 50% 70%; }
 .team-poster figcaption {
-  position: absolute; left: 0; right: 0; top: 6%;
+  position: absolute; left: 0; right: 0; top: 7%;
   display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff;
   text-shadow: 0 2px 18px rgba(20,40,90,.35);
 }
@@ -554,12 +558,12 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 .team-poster .swoosh { width: min(60%, 520px); height: 18px; margin-top: 2px; }
 .team-poster .swoosh path, .team-poster .spark path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
 .team-poster .sub { margin-top: 14px; font-weight: 600; font-size: clamp(.95rem, 1.8vw, 1.2rem); letter-spacing: .02em; }
-.team-poster .spark { position: absolute; width: clamp(28px, 5vw, 56px); top: 2%; }
-.team-poster .spark-l { left: 11%; }
-.team-poster .spark-r { right: 11%; }
+.team-poster .spark { position: absolute; width: .55em; top: -.2em; }
+.team-poster .spark-l { left: -.6em; }
+.team-poster .spark-r { right: -.6em; }
 .js .team-poster .swoosh path { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1s ease .3s; }
 .js .team-poster.in .swoosh path { stroke-dashoffset: 0; }
-@media (max-width: 600px) { .team-poster { aspect-ratio: 3 / 4; } .team-poster .spark-l { left: 4%; } .team-poster .spark-r { right: 4%; } }
+@media (max-width: 600px) { .team-poster { height: 640px; } .team-poster img { object-position: 50% 100%; } }
 @media (prefers-reduced-motion: reduce) { .js .team-poster .swoosh path { stroke-dashoffset: 0; transition: none; } }
 
 /* ===== One-line ownership band ===== */
