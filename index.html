@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#fc6704">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20261210d">
+  <link rel="stylesheet" href="assets/styles.css?v=20261210e">
   <script>document.documentElement.className += " js";
 try { var t = localStorage.getItem("theme"); } catch (e) {}
 document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));</script>
@@ -435,6 +435,12 @@ document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-c
     </section>
   </main>
 
+  <!-- Phones: booking button pinned to the bottom of the screen once the hero is out of view -->
+  <a class="btn mobile-cta" href="contact.html" aria-hidden="true" tabindex="-1">
+    <span data-v="general admin numbers">Book a free Health Check</span>
+    <span data-v="social">Get a free page review</span>
+  </a>
+
   <footer class="site-footer">
     <div class="wrap">
       <span>&copy; <span data-year>2026</span> Visionize. Serving the UK and India.</span>
@@ -446,6 +452,6 @@ document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-c
     </div>
   </footer>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/site.js?v=20261210d" defer></script>
+  <script src="assets/site.js?v=20261210e" defer></script>
 </body>
 </html>

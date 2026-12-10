@@ -404,3 +404,21 @@
   go(0);
   if (!reduce) timer = setInterval(function () { go(i + 1); }, 6000);
 })();
+
+
+// ===== Phones: show the pinned booking button after the hero, hide it at the final call to action =====
+(function () {
+  var cta = document.querySelector('.mobile-cta');
+  var hero = document.querySelector('.hero-actions');
+  var band = document.querySelector('.cta-band');
+  if (!cta || !hero || !('IntersectionObserver' in window)) return;
+  var heroVisible = true, bandVisible = false;
+  function update() {
+    var on = !heroVisible && !bandVisible;
+    cta.classList.toggle('show', on);
+    cta.setAttribute('aria-hidden', on ? 'false' : 'true');
+    cta.tabIndex = on ? 0 : -1;
+  }
+  new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; update(); }).observe(hero);
+  if (band) new IntersectionObserver(function (es) { bandVisible = es[0].isIntersecting; update(); }).observe(band);
+})();

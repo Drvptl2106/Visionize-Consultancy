@@ -570,3 +570,44 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 .own-band { padding: 72px 0; text-align: center; }
 .own-line { margin: 0 auto; max-width: 22em; font-size: clamp(1.6rem, 4.2vw, 2.6rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
 .hl-dark { color: var(--brand); }
+
+
+/* ===== Phones ===== */
+.mobile-cta { display: none; }
+@media (max-width: 600px) {
+  section { padding: 44px 0; }
+  .nav .btn-small { display: none; }
+  .hero { padding: 28px 0 36px; }
+  .hero .lead { font-size: 1.08rem; }
+  .picker { margin-top: 20px; }
+  .chip { padding: 9px 14px; font-size: .9rem; }
+  .hero-actions { margin-top: 18px; }
+  .hero-actions .btn { width: 100%; }
+  .hero-actions .btn-ghost { display: none; }
+  .toggle button { min-height: 40px; }
+
+  /* services: a swipe row, the next card peeks in */
+  .services { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 4px 16px 12px; scrollbar-width: none; }
+  .services::-webkit-scrollbar { display: none; }
+  .svc { flex: 0 0 84%; scroll-snap-align: center; }
+
+  /* steps: text only on phones */
+  .stack-visual { display: none; }
+  .stack-card { min-height: 0; padding: 26px 22px; border-radius: 22px; }
+  .stack-num { font-size: 2.4rem; }
+
+  .own-band { padding: 52px 0; }
+  .team-poster { height: 520px; }
+  .team-poster figcaption { top: 5%; }
+
+  .site-footer a { display: inline-block; padding: 10px 2px; }
+  body { padding-bottom: 84px; }
+
+  .mobile-cta {
+    display: flex; justify-content: center; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 15; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    transform: translateY(160%); transition: transform .35s ease;
+  }
+  .mobile-cta.show { transform: none; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) { .mobile-cta { transition: none; } }
