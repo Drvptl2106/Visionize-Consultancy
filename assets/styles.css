@@ -542,19 +542,27 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 
 /* ===== Why us: team poster ===== */
 @font-face { font-family: "Caveat"; font-weight: 700; font-display: swap; src: url("fonts/caveat-latin-700-normal.woff2") format("woff2"); }
-.why { padding: 0; }
-.team-poster { position: relative; margin: 0; overflow: hidden; height: clamp(560px, 72vw, 1240px); }
-.team-poster::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
-.team-poster::after { bottom: 0; height: 120px; background: linear-gradient(transparent, rgba(0,0,0,.25)); }
+.why { overflow: hidden; }
+.team-poster {
+  position: relative; margin: 8px auto; max-width: 880px; aspect-ratio: 4 / 3;
+  background: #fff; padding: 12px 12px 12px; border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 24px 50px -12px rgba(36,31,27,.35);
+  rotate: -1.4deg;
+}
+.team-poster::before {   /* strip of tape holding the photo */
+  content: ""; position: absolute; z-index: 3; top: -14px; left: 50%; width: 120px; height: 30px;
+  transform: translateX(-50%) rotate(2deg); background: rgba(252,103,4,.55); border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+.team-poster picture { display: block; width: 100%; height: 100%; border-radius: 3px; overflow: hidden; }
+.team-poster img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .team-poster figcaption { z-index: 2; }
-.team-poster picture, .team-poster img { width: 100%; height: 100%; }
-.team-poster img { object-fit: cover; object-position: 50% 100%; }
 .team-poster figcaption {
-  position: absolute; left: 0; right: 0; top: 7%;
+  position: absolute; left: 12px; right: 12px; top: 8%;
   display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff;
   text-shadow: 0 2px 18px rgba(20,40,90,.35);
 }
-.team-poster .script { position: relative; font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 700; font-size: clamp(2.6rem, 8.5vw, 6rem); line-height: 1; letter-spacing: .01em; }
+.team-poster .script { position: relative; font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 700; font-size: clamp(2rem, 6.6vw, 4.4rem); line-height: 1; letter-spacing: .01em; }
 .team-poster .swoosh { width: min(60%, 520px); height: 18px; margin-top: 2px; }
 .team-poster .swoosh path, .team-poster .spark path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
 .team-poster .sub { margin-top: 14px; font-weight: 600; font-size: clamp(.95rem, 1.8vw, 1.2rem); letter-spacing: .02em; }
@@ -563,7 +571,7 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
 .team-poster .spark-r { right: -.6em; }
 .js .team-poster .swoosh path { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1s ease .3s; }
 .js .team-poster.in .swoosh path { stroke-dashoffset: 0; }
-@media (max-width: 600px) { .team-poster { height: 640px; } .team-poster img { object-position: 50% 100%; } }
+
 @media (prefers-reduced-motion: reduce) { .js .team-poster .swoosh path { stroke-dashoffset: 0; transition: none; } }
 
 /* ===== One-line ownership band ===== */
@@ -597,8 +605,9 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
   .stack-num { font-size: 2.4rem; }
 
   .own-band { padding: 52px 0; }
-  .team-poster { height: 520px; }
-  .team-poster figcaption { top: 5%; }
+  .team-poster { aspect-ratio: 5 / 4.2; padding: 8px; rotate: -1deg; margin: 8px 8px; }
+  .team-poster::before { width: 90px; height: 24px; top: -11px; }
+  .team-poster figcaption { top: 6%; }
 
   .site-footer a { display: inline-block; padding: 10px 2px; }
   body { padding-bottom: 84px; }

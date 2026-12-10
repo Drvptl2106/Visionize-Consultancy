@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#fc6704">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20261210e">
+  <link rel="stylesheet" href="assets/styles.css?v=20261210f">
   <script>document.documentElement.className += " js";
 try { var t = localStorage.getItem("theme"); } catch (e) {}
 document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));</script>
@@ -378,7 +378,8 @@ document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-c
     </section>
 
     <!-- Why us: the real team photo, one line, nothing else -->
-    <section id="why" class="why">
+    <section id="why" class="why alt">
+      <div class="wrap">
         <figure class="team-poster">
           <picture>
             <source srcset="assets/team/team.webp" type="image/webp">
@@ -390,6 +391,7 @@ document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-c
             <span class="sub">Data &nbsp;·&nbsp; Business &nbsp;·&nbsp; Social media</span>
           </figcaption>
         </figure>
+      </div>
     </section>
 
     <!-- Clients and testimonials. Stays hidden until real clients are added (with their permission).
@@ -452,6 +454,6 @@ document.documentElement.setAttribute("data-theme", t || (matchMedia("(prefers-c
     </div>
   </footer>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/site.js?v=20261210e" defer></script>
+  <script src="assets/site.js?v=20261210f" defer></script>
 </body>
 </html>
