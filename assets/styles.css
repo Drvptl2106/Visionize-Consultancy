@@ -419,3 +419,5 @@ html.lenis, html.lenis body { height: auto; }
   .marquee-track > :nth-child(n+17) { display: none; }
   .progress, .glow, .glow-dot { display: none; }
 }
+
+.deliv{margin-top:10px;font-size:.95em;color:inherit;opacity:.9}
