@@ -497,83 +497,26 @@ html[data-path="numbers"] .svc[data-for="numbers"] .fit { display: inline-block;
 @media (prefers-reduced-motion: reduce) { .logo-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .quote-track { transition: none; } }
 
 
-/* ===== Dark mode: follows the device unless the visitor picks with the toggle ===== */
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #f3ece6;
-  --muted: #b9aea4;
-  --bg: #14110f;
-  --surface: #1f1a16;
-  --soft: #1b1613;
-  --line: #3a302a;
-  --accent: #ff8f45;
-  --accent-dark: #ffa266;
-  --accent-soft: #3b2415;
-  --deep: #0b0908;
-  --header: rgba(20,17,15,.92);
-  --glow-hero: #3a2212;
-  --hl: rgba(252,103,4,.5);
-}
-html[data-theme="dark"] .bubble.out { background: #1f3a2a; }
-html[data-theme="dark"] .note-scrap { background: #352c12; color: #f1dc9a; }
-html[data-theme="dark"] .kpi:first-child .kpi-delta, html[data-theme="dark"] .pill.ok { color: #5fd08f; }
-html[data-theme="dark"] .pill.ok { background: #183223; }
-html[data-theme="dark"] .pill.low { background: var(--accent-soft); }
-html[data-theme="dark"] .split > div:last-child { border-color: #5a3418; }
-html[data-theme="dark"] .form-status.err { background: #3a1616; color: #ffb4b4; }
-html[data-theme="dark"] .field input, html[data-theme="dark"] .field textarea, html[data-theme="dark"] .field select { border-color: #4a4039; }
-html[data-theme="dark"] .rate-row input { background: var(--surface); color: var(--ink); border-color: #4a4039; }
-html[data-theme="dark"] .dark, html[data-theme="dark"] .marquee { border-block: 1px solid var(--line); }
-html[data-theme="dark"] .cta-band { color: var(--on-brand); }
-html[data-theme="dark"] .cta-band h2, html[data-theme="dark"] .cta-band .lead { color: var(--on-brand); }
-html[data-theme="dark"] .mock-timeline { background: #0b0908; }
-
-.theme-toggle {
-  display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
-  border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
-}
-.theme-toggle:hover { border-color: var(--brand); }
-.theme-toggle svg { width: 18px; height: 18px; }
-.theme-toggle .moon { display: none; }
-html[data-theme="dark"] .theme-toggle .sun { display: none; }
-html[data-theme="dark"] .theme-toggle .moon { display: block; }
-
-
-
-/* ===== Why us: team poster ===== */
+/* ===== Why us: framed team photo ===== */
 @font-face { font-family: "Caveat"; font-weight: 700; font-display: swap; src: url("fonts/caveat-latin-700-normal.woff2") format("woff2"); }
-.why { overflow: hidden; }
-.team-poster {
-  position: relative; margin: 8px auto; max-width: 880px; aspect-ratio: 4 / 3;
-  background: #fff; padding: 12px 12px 12px; border-radius: 6px;
-  box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 24px 50px -12px rgba(36,31,27,.35);
-  rotate: -1.4deg;
+.why { text-align: center; background: var(--soft); }
+.why-title { display: inline-flex; flex-direction: column; align-items: center; margin: 0 0 6px; }
+.why-title .script { position: relative; font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 700; font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1; color: var(--ink); }
+.why-title .spark { position: absolute; width: .5em; top: -.25em; }
+.why-title .spark-l { left: -.65em; } .why-title .spark-r { right: -.65em; }
+.why-title .swoosh { width: 80%; height: 16px; margin-top: 2px; }
+.why-title .spark path, .why-title .swoosh path { fill: none; stroke: var(--brand); stroke-width: 4; stroke-linecap: round; }
+.why-sub { margin: 6px 0 32px; font-weight: 600; color: var(--muted); }
+.team-frame {
+  margin: 0 auto; max-width: 760px; background: #fff; padding: 12px 12px 14px; border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(36,31,27,.08), 0 24px 50px -20px rgba(36,31,27,.35);
+  transform: rotate(-1.2deg); transition: transform .4s ease;
 }
-.team-poster::before {   /* strip of tape holding the photo */
-  content: ""; position: absolute; z-index: 3; top: -14px; left: 50%; width: 120px; height: 30px;
-  transform: translateX(-50%) rotate(2deg); background: rgba(252,103,4,.55); border-radius: 2px;
-  box-shadow: 0 1px 2px rgba(0,0,0,.08);
-}
-.team-poster picture { display: block; width: 100%; height: 100%; border-radius: 3px; overflow: hidden; }
-.team-poster img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.team-poster figcaption { z-index: 2; }
-.team-poster figcaption {
-  position: absolute; left: 12px; right: 12px; top: 8%;
-  display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff;
-  text-shadow: 0 2px 18px rgba(20,40,90,.35);
-}
-.team-poster .script { position: relative; font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 700; font-size: clamp(2rem, 6.6vw, 4.4rem); line-height: 1; letter-spacing: .01em; }
-.team-poster .swoosh { width: min(60%, 520px); height: 18px; margin-top: 2px; }
-.team-poster .swoosh path, .team-poster .spark path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
-.team-poster .sub { margin-top: 14px; font-weight: 600; font-size: clamp(.95rem, 1.8vw, 1.2rem); letter-spacing: .02em; }
-.team-poster .spark { position: absolute; width: .55em; top: -.2em; }
-.team-poster .spark-l { left: -.6em; }
-.team-poster .spark-r { right: -.6em; }
-.js .team-poster .swoosh path { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1s ease .3s; }
-.js .team-poster.in .swoosh path { stroke-dashoffset: 0; }
-
-@media (prefers-reduced-motion: reduce) { .js .team-poster .swoosh path { stroke-dashoffset: 0; transition: none; } }
-
+.team-frame:hover { transform: rotate(0); }
+.team-frame img { width: 100%; height: auto; border-radius: 8px; }
+.js .why-title .swoosh path { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1s ease .3s; }
+.js .why-title.in .swoosh path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .js .why-title .swoosh path { stroke-dashoffset: 0; transition: none; } .team-frame { transition: none; } }
 /* ===== One-line ownership band ===== */
 .own-band { padding: 72px 0; text-align: center; }
 .own-line { margin: 0 auto; max-width: 22em; font-size: clamp(1.6rem, 4.2vw, 2.6rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
@@ -605,9 +548,8 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
   .stack-num { font-size: 2.4rem; }
 
   .own-band { padding: 52px 0; }
-  .team-poster { aspect-ratio: 5 / 4.2; padding: 8px; rotate: -1deg; margin: 8px 8px; }
-  .team-poster::before { width: 90px; height: 24px; top: -11px; }
-  .team-poster figcaption { top: 6%; }
+  .team-frame { padding: 8px 8px 10px; transform: rotate(-.8deg); }
+  .why-sub { margin-bottom: 24px; }
 
   .site-footer a { display: inline-block; padding: 10px 2px; }
   body { padding-bottom: 84px; }

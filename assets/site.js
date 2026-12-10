@@ -1,24 +1,3 @@
-// ===== Dark mode toggle (the starting theme is set in each page's <head>) =====
-(function () {
-  var root = document.documentElement;
-  function label() {
-    var dark = root.getAttribute('data-theme') === 'dark';
-    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
-      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    });
-  }
-  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      label();
-    });
-  });
-  label();
-})();
-
 // Visionize: tiny script. Footer year + contact form handling.
 (function () {
   var year = String(new Date().getFullYear());
@@ -233,7 +212,7 @@
 
   // --- Gentle reveal on scroll ---
   if ('IntersectionObserver' in window && !reduce) {
-    var items = document.querySelectorAll('main section:not(.hero) .section-head, main section:not(.hero) .card, .pillar, .split > div, .team-poster');
+    var items = document.querySelectorAll('main section:not(.hero) .section-head, main section:not(.hero) .card, .pillar, .split > div, .why-title');
     var ro = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
