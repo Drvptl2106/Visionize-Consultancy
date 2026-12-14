@@ -50,6 +50,10 @@
     fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('bad status');
+        return res.json().catch(function () { return {}; });
+      })
+      .then(function (json) {
+        if (json && (json.success === false || json.success === 'false')) throw new Error('not sent');
         form.reset();
         show("Thanks! We've got your message and will reply within two working days.", true);
       })

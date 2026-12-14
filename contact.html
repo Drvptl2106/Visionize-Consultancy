@@ -37,14 +37,16 @@
           <p class="lead">Tell us a little about your business. We'll reply within two working days to set up a time that suits you, UK or India.</p>
 
           <!--
-            FORM SETUP: set data-endpoint to your form service URL (e.g. Formspree:
-            https://formspree.io/f/xxxxxxx). Until then, submitting opens the visitor's
-            email app with their answers filled in, addressed to data-email.
+            FORM SETUP: the form posts to FormSubmit, which emails each request to
+            inquiry@visionizeconsultancy.com with the visitor's email as reply-to.
+            If data-endpoint is emptied, submitting opens the visitor's email app instead.
           -->
           <form class="form" id="contact-form" method="post"
-                action="mailto:dhruv@dhruvpatil.co.uk" method="post" enctype="text/plain"
-                data-endpoint=""
-                data-email="dhruv@dhruvpatil.co.uk" novalidate>
+                action="https://formsubmit.co/inquiry@visionizeconsultancy.com"
+                data-endpoint="https://formsubmit.co/ajax/inquiry@visionizeconsultancy.com"
+                data-email="inquiry@visionizeconsultancy.com" novalidate>
+            <input type="hidden" name="_subject" value="New Health Check request from the website">
+            <input type="hidden" name="_template" value="table">
             <div class="row">
               <div class="field">
                 <label for="name">Your name</label>
@@ -90,7 +92,7 @@
 
         <aside class="card" style="margin-top:32px">
           <h2 style="font-size:1.25rem">Other ways to reach us</h2>
-          <p>Email: <a href="mailto:dhruv@dhruvpatil.co.uk">dhruv@dhruvpatil.co.uk</a></p>
+          <p>Email: <a href="mailto:inquiry@visionizeconsultancy.com">inquiry@visionizeconsultancy.com</a></p>
           <p>We usually reply within a day.</p>
           <h3 style="margin-top:24px">What happens next</h3>
           <ul class="checks">
@@ -108,13 +110,13 @@
     <div class="wrap">
       <span>&copy; <span data-year>2026</span> Visionize. Serving the UK and India.</span>
       <span>
-        <a href="mailto:dhruv@dhruvpatil.co.uk">dhruv@dhruvpatil.co.uk</a> ·
+        <a href="mailto:inquiry@visionizeconsultancy.com">inquiry@visionizeconsultancy.com</a> ·
         <a href="./">Home</a> ·
         <a href="privacy.html">Privacy</a>
       </span>
     </div>
   </footer>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/site.js?v=20261210g" defer></script>
+  <script src="assets/site.js?v=20261214a" defer></script>
 </body>
 </html>
