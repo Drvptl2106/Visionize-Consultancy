@@ -15,6 +15,31 @@
     status.className = 'form-status ' + (ok ? 'ok' : 'err');
   }
 
+  // Full-screen "request received" moment, sweeping out from the button.
+  function celebrate(name, from) {
+    var sent = document.getElementById('sent');
+    if (!sent) return;
+    var first = String(name || '').trim().split(/\s+/)[0].slice(0, 24);
+    var title = document.getElementById('sent-title');
+    title.textContent = first ? 'We\'ve got it, ' + first + '.' : 'We\'ve got it.';
+    var r = from.getBoundingClientRect();
+    sent.style.setProperty('--x', (r.left + r.width / 2) + 'px');
+    sent.style.setProperty('--y', (r.top + r.height / 2) + 'px');
+    sent.hidden = false;
+    document.documentElement.classList.add('sent-open');
+    title.focus({ preventScroll: true });
+    sent.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        sent.hidden = true;
+        document.documentElement.classList.remove('sent-open');
+        from.focus();
+      } else if (e.key === 'Tab') { // the only control is the link
+        e.preventDefault();
+        sent.querySelector('a').focus();
+      }
+    });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (form.website && form.website.value) return; // spam trap
@@ -56,6 +81,7 @@
         if (json && (json.success === false || json.success === 'false')) throw new Error('not sent');
         form.reset();
         show("Thanks! We've got your message and will reply within two working days.", true);
+        celebrate(data.get('name'), btn);
       })
       .catch(function () {
         show('Sorry, that didn\'t send. Please email us at ' + form.getAttribute('data-email') + '.', false);

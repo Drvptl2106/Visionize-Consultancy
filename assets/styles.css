@@ -562,3 +562,33 @@ html[data-path="numbers"] .svc[data-for="numbers"] .fit { display: inline-block;
   .mobile-cta.show { transform: none; }
 }
 @media (max-width: 600px) and (prefers-reduced-motion: reduce) { .mobile-cta { transition: none; } }
+
+/* ===== Contact form: full-screen "request received" moment ===== */
+.sent {
+  position: fixed; inset: 0; z-index: 50; overflow-y: auto;
+  display: grid; place-items: center; padding: 32px 20px;
+  background: var(--brand); color: var(--on-brand); text-align: center;
+  animation: sent-sweep .75s cubic-bezier(.65,0,.2,1) both;
+}
+.sent[hidden] { display: none; }
+.sent-inner { width: 100%; max-width: 34em; }
+.sent-v { width: clamp(120px, 26vw, 190px); margin: 0 auto 12px; overflow: visible; }
+.sent-v .draw { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.sent-v .draw-1 { animation: sent-draw .32s .6s ease-in forwards; }
+.sent-v .draw-2 { animation: sent-draw .42s .92s cubic-bezier(.2,.8,.2,1) forwards; }
+.sent h2 { font-size: clamp(2rem, 7vw, 3.25rem); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.sent h2:focus { outline: none; }
+.sent p { font-size: 1.15rem; margin: 0 auto 1em; }
+.sent .btn { background: var(--deep); color: #fff; margin-top: 12px; }
+.sent .btn:hover { background: #000; color: #fff; }
+.sent h2, .sent p, .sent .sent-go { animation: sent-rise .5s 1.25s cubic-bezier(.2,.8,.2,1) both; }
+.sent p { animation-delay: 1.35s; }
+.sent .sent-go { animation-delay: 1.45s; }
+.sent-open { overflow: hidden; }
+@keyframes sent-sweep { from { clip-path: circle(0 at var(--x, 50%) var(--y, 80%)); } to { clip-path: circle(150vmax at var(--x, 50%) var(--y, 80%)); } }
+@keyframes sent-draw { to { stroke-dashoffset: 0; } }
+@keyframes sent-rise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .sent, .sent h2, .sent p, .sent .sent-go { animation: none; }
+  .sent-v .draw { animation: none; stroke-dashoffset: 0; }
+}
