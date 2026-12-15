@@ -15,6 +15,31 @@
     status.className = 'form-status ' + (ok ? 'ok' : 'err');
   }
 
+  // Automatic thank-you email to the visitor, sent by EmailJS from inquiry@.
+  // The wording lives in the EmailJS template; we only pass the name, business and topic.
+  // The enquiry itself has already been delivered, so a failure here is ignored.
+  function thankByEmail(data) {
+    var id = form.getAttribute('data-thanks-template');
+    if (!id) return;
+    var flag = { 'Social media': 'social', 'Admin': 'admin', 'Numbers': 'numbers' }[data.get('topic')] || 'general';
+    var params = {
+      name: String(data.get('name')).trim().split(/\s+/)[0].slice(0, 24),
+      business: String(data.get('business')).trim().slice(0, 60),
+      email: String(data.get('email')).trim()
+    };
+    params[flag] = true;
+    fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        service_id: form.getAttribute('data-thanks-service'),
+        template_id: id,
+        user_id: form.getAttribute('data-thanks-key'),
+        template_params: params
+      })
+    }).catch(function () {});
+  }
+
   // Full-screen "request received" moment, sweeping out from the button.
   function celebrate(name, from) {
     var sent = document.getElementById('sent');
@@ -82,6 +107,7 @@
         form.reset();
         show("Thanks! We've got your message and will reply within two working days.", true);
         celebrate(data.get('name'), btn);
+        thankByEmail(data);
       })
       .catch(function () {
         show('Sorry, that didn\'t send. Please email us at ' + form.getAttribute('data-email') + '.', false);
