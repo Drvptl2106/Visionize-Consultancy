@@ -37,16 +37,18 @@
           <p class="lead">Tell us a little about your business. We'll reply within two working days to set up a time that suits you, UK or India.</p>
 
           <!--
-            FORM SETUP: the form posts to FormSubmit, which emails each request to
+            FORM SETUP: the form posts to Web3Forms, which emails each request to
             inquiry@visionizeconsultancy.com with the visitor's email as reply-to.
+            The access_key is meant to be public.
             If data-endpoint is emptied, submitting opens the visitor's email app instead.
           -->
           <form class="form" id="contact-form" method="post"
-                action="https://formsubmit.co/inquiry@visionizeconsultancy.com"
-                data-endpoint="https://formsubmit.co/ajax/inquiry@visionizeconsultancy.com"
+                action="https://api.web3forms.com/submit"
+                data-endpoint="https://api.web3forms.com/submit"
                 data-email="inquiry@visionizeconsultancy.com" novalidate>
-            <input type="hidden" name="_subject" value="New Health Check request from the website">
-            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="access_key" value="497b7b3b-72c5-4989-8eed-16e5bd28054e">
+            <input type="hidden" name="subject" value="New Health Check request from the website">
+            <input type="hidden" name="from_name" value="Visionize website">
             <div class="row">
               <div class="field">
                 <label for="name">Your name</label>
