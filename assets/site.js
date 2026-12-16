@@ -43,10 +43,10 @@
   // Full-screen moment after the enquiry has been delivered: a line to remember,
   // then one tap to say "call me" or "email me", which is sent to us as a follow-up.
   var hooks = {
-    'Social media': 'Likes don\'t pay the bills. Customers do.',
-    'Admin': 'You didn\'t start a business to do admin.',
-    'Numbers': 'Your numbers are trying to tell you something.',
-    'Not sure yet': 'Not sure where to start? That\'s our job.'
+    'Social media': 'Your page should work while you sleep.',
+    'Admin': 'You didn\'t start this to do admin.',
+    'Numbers': 'The answer is already in your numbers.',
+    'Not sure yet': 'You bring the problem. We\'ll find the cause.'
   };
   function celebrate(data, from) {
     var sent = document.getElementById('sent');
