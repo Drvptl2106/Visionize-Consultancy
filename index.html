@@ -12,8 +12,15 @@
   <meta property="og:url" content="https://visionizeconsultancy.com/">
   <meta name="theme-color" content="#fc6704">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20261216d">
-  <script>document.documentElement.className += " js";</script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261216e">
+  <script>
+    document.documentElement.className += " js";
+    // Phones show one section at a time; which one comes from the link (#how, #why ...).
+    window.tabFor = function (hash) {
+      return { services: 'services', social: 'services', calculator: 'services', how: 'how', lasting: 'how', why: 'us', clients: 'us' }[(hash || '').slice(1)] || 'home';
+    };
+    document.documentElement.setAttribute('data-now', tabFor(location.hash));
+  </script>
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
@@ -30,14 +37,13 @@
         <a class="link" href="#how">How we work</a>
         <a class="link" href="#why">Why us</a>
         <a class="btn btn-small" href="contact"><span data-v="general admin numbers">Book a free Health Check</span><span data-v="social">Free page review</span></a>
-          <a class="btn btn-small nav-phone" href="contact">Let's talk</a>
         </nav>
     </div>
   </header>
 
   <main id="main">
     <!-- Hero -->
-    <section class="hero" data-glow>
+    <section class="hero" id="home" data-tab="home" data-glow>
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">For small businesses in the UK and India</p>
@@ -151,12 +157,12 @@
     </section>
 
     <!-- Marquee -->
-    <div class="marquee" aria-label="Who we work with: shops, cafes, homestays, salons, small service firms and solo founders in the UK and India">
+    <div class="marquee" data-tab="home" aria-label="Who we work with: shops, cafes, homestays, salons, small service firms and solo founders in the UK and India">
       <div class="marquee-track" aria-hidden="true"><span>Shops</span><i aria-hidden="true">✦</i><span>Cafes</span><i aria-hidden="true">✦</i><span>Homestays</span><i aria-hidden="true">✦</i><span>Salons</span><i aria-hidden="true">✦</i><span>Small service firms</span><i aria-hidden="true">✦</i><span>Solo founders</span><i aria-hidden="true">✦</i><span>UK</span><i aria-hidden="true">✦</i><span>India</span><i aria-hidden="true">✦</i><span>Shops</span><i aria-hidden="true">✦</i><span>Cafes</span><i aria-hidden="true">✦</i><span>Homestays</span><i aria-hidden="true">✦</i><span>Salons</span><i aria-hidden="true">✦</i><span>Small service firms</span><i aria-hidden="true">✦</i><span>Solo founders</span><i aria-hidden="true">✦</i><span>UK</span><i aria-hidden="true">✦</i><span>India</span><i aria-hidden="true">✦</i></div>
     </div>
 
     <!-- Services -->
-    <section id="services">
+    <section id="services" data-tab="services">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">What we do</p>
@@ -173,6 +179,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3l3-7 4 14 3-7h3"/></svg>
             </div>
             <h3>Social media automation</h3>
+            <p class="short">Posts go out on time. Replies drafted for you.</p>
             <p>Posts that go out on schedule, replies drafted for you to approve in one tap, and your links in the right places. Set up within each platform's rules, so your account stays safe.</p>
           </article>
           <article class="card svc" data-for="admin">
@@ -181,6 +188,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>
             </div>
             <h3>Simple everyday tools</h3>
+            <p class="short">Orders, bookings and stock, without the mess.</p>
             <p>Trackers for orders, bookings and stock, and small automations, built around the tools you already use, like Google Sheets or WhatsApp.</p>
           </article>
           <article class="card svc" data-for="numbers">
@@ -189,6 +197,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
             </div>
             <h3>Dashboards and analytics</h3>
+            <p class="short">Everything that matters in one clear view.</p>
             <p>Sales, costs, customers or social media results in one clear view you'll actually check every week, in Power BI, Looker Studio or Excel.</p>
           </article>
           <article class="card svc" data-for="general">
@@ -197,6 +206,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
             </div>
             <h3>Business review</h3>
+            <p class="short">Find where your time and money leak.</p>
             <p>We look at how your business runs day to day, find where time and money leak, and give you a plan for what to fix first.</p>
           </article>
         </div>
@@ -204,7 +214,7 @@
     </section>
 
     <!-- Social media: shown when the visitor picks "Grow my social media" -->
-    <section id="social" class="alt" data-v="social">
+    <section id="social" data-tab="services" class="alt" data-v="social">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Social media</p>
@@ -244,7 +254,7 @@
     </section>
 
     <!-- Admin cost calculator -->
-    <section id="calculator" class="alt" data-v="admin">
+    <section id="calculator" data-tab="services" class="alt" data-v="admin">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Try it</p>
@@ -295,7 +305,7 @@
     </section>
 
     <!-- How we work -->
-    <section id="how">
+    <section id="how" data-tab="how">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">How we work</p>
@@ -308,6 +318,7 @@
               <div class="stack-text">
                 <span class="stack-num">01</span>
                 <h3><span data-v="general admin numbers">Free Business Health Check</span><span data-v="social">Free page review</span></h3>
+                <p class="short">We find your top 3 fixes. Costs nothing.</p>
                 <p data-v="general admin numbers">A 60 to 90 minute session, plus a one-page summary of what we found and what we'd fix. No obligation.</p>
                 <p data-v="social">We look at your page, what you post and when, and where your followers drop off. You get a one-page summary of what we'd automate and measure first. No obligation.</p>
                 <p class="deliv"><strong>You get:</strong> a one-page summary, your top 3 fixes, and a rough price for the Build if you want it.</p>
@@ -328,6 +339,7 @@
               <div class="stack-text">
                 <span class="stack-num">02</span>
                 <h3>Build</h3>
+                <p class="short">We set it up and train you. Fixed price.</p>
                 <p>We set up the tools and dashboard the Health Check identified, train you to use them and hand everything over. Fixed price, agreed upfront.</p>
                 <p class="deliv"><strong>You get:</strong> the working tools in your own accounts, a short how-to guide, a training session, and 2 weeks of fixes after handover.</p>
               </div>
@@ -347,6 +359,7 @@
               <div class="stack-text">
                 <span class="stack-num">03</span>
                 <h3>Partner <span class="tag">Optional</span></h3>
+                <p class="short">Monthly check-ins, only if you want them.</p>
                 <p>Around 3 months of monthly check-ins. We review your numbers together, adjust things and help you act on them.</p>
                 <p class="deliv"><strong>You get:</strong> a monthly review call, a short written update, and small changes to your tools as the business changes.</p>
               </div>
@@ -365,14 +378,14 @@
     </section>
 
     <!-- After we leave: one line -->
-    <section id="lasting" class="dark own-band" data-glow>
+    <section id="lasting" data-tab="how" class="dark own-band" data-glow>
       <div class="wrap">
         <p class="own-line">Everything we build lives in <span class="hl-dark">your accounts.</span> You own it.</p>
       </div>
     </section>
 
     <!-- Why us: one line and the real team photo -->
-    <section id="why" class="why">
+    <section id="why" data-tab="us" class="why">
       <div class="wrap">
         <h2 class="why-title">
           <span class="script"><svg class="spark spark-l" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 34 L10 12 M22 40 L4 36 M36 26 L34 4"/></svg>3 experts. One place.<svg class="spark spark-r" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 34 L50 12 M38 40 L56 36 M24 26 L26 4"/></svg></span>
@@ -390,7 +403,7 @@
 
     <!-- Clients and testimonials. Stays hidden until real clients are added (with their permission).
          To add a client: copy one <li> in the logo strip and one <figure> in the quotes. -->
-    <section id="clients" class="alt" hidden>
+    <section id="clients" data-tab="us" class="alt" hidden>
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Who we've worked with</p>
@@ -421,7 +434,7 @@
 
 
     <!-- CTA -->
-    <section class="cta-band">
+    <section class="cta-band" data-tab="us">
       <div class="wrap">
         <p class="eyebrow">Let's grow together</p>
         <h2>Find out where your business stands</h2>
@@ -431,7 +444,16 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <!-- Phones: app-style menu -->
+  <nav class="tabbar" aria-label="Sections">
+    <a href="#home" data-go="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a>
+    <a href="#services" data-go="services"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Services</span></a>
+    <a href="#how" data-go="how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>How it works</span></a>
+    <a href="#why" data-go="us"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .8 3.200 2.600 3.500 5.500"/></svg><span>About</span></a>
+    <a href="contact" data-go="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span>Talk</span></a>
+  </nav>
+
+  <footer class="site-footer" data-tab="us">
     <div class="wrap">
       <span>&copy; <span data-year>2026</span> Visionize. Serving the UK and India.</span>
       <span>
@@ -442,6 +464,6 @@
     </div>
   </footer>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/site.js?v=20261216d" defer></script>
+  <script src="assets/site.js?v=20261216e" defer></script>
 </body>
 </html>

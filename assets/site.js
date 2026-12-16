@@ -393,6 +393,48 @@
   }
 })();
 
+// ===== Phones: app-style sections. One section on screen at a time, cards open on tap. =====
+(function () {
+  var bar = document.querySelector('.tabbar'), root = document.documentElement;
+  if (!bar || !window.tabFor) return;
+  var phone = window.matchMedia('(max-width: 719px)');
+  function show(tab) {
+    root.setAttribute('data-now', tab);
+    bar.querySelectorAll('a').forEach(function (a) {
+      if (a.getAttribute('data-go') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  show(tabFor(location.hash));
+  if (location.hash && phone.matches) window.addEventListener('load', function () {
+    requestAnimationFrame(function () { window.scrollTo({ top: 0, behavior: 'instant' }); });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || !phone.matches || a.classList.contains('skip')) return;
+    e.preventDefault(); e.stopPropagation();
+    var hash = a.getAttribute('href');
+    if (tabFor(hash) !== root.getAttribute('data-now')) history.pushState(null, '', hash === '#home' ? location.pathname + location.search : hash);
+    show(tabFor(hash));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, true);
+  window.addEventListener('popstate', function () {
+    show(tabFor(location.hash));
+    if (phone.matches) window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  // Service and step cards: short line first, tap for the detail.
+  document.querySelectorAll('.svc, .stack-card').forEach(function (card) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'more';
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-label', 'More about ' + card.querySelector('h3').textContent.trim().replace(/\s+/g, ' '));
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-expanded', card.classList.toggle('open') ? 'true' : 'false');
+    });
+    card.appendChild(b);
+  });
+})();
+
 // ===== Motion layer: smooth scroll, progress bar, stacking cards, spring glow, magnetic buttons =====
 // Effects inspired by Skiper UI (Skiper 16 sticky card stack, Skiper 61 spring mouse follow),
 // rebuilt here in plain JavaScript. Smooth scroll by Lenis (MIT).
