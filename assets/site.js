@@ -5,9 +5,8 @@
 
   var form = document.getElementById('contact-form');
   if (!form) return;
-  var topic = document.getElementById('topic');
-  var pre = { social: 'Social media', admin: 'Admin', numbers: 'Numbers' }[new URLSearchParams(location.search).get('for')];
-  if (topic && pre) topic.value = pre;
+  var pre = { social: 'Social media', admin: 'Everyday tasks', numbers: 'Numbers' }[new URLSearchParams(location.search).get('for')];
+  if (pre) form.querySelector('[name=topic][value="' + pre + '"]').checked = true;
   var status = document.getElementById('form-status');
 
   function show(msg, ok) {
@@ -21,10 +20,10 @@
   function thankByEmail(data) {
     var id = form.getAttribute('data-thanks-template');
     if (!id) return;
-    var flag = { 'Social media': 'social', 'Admin': 'admin', 'Numbers': 'numbers' }[data.get('topic')] || 'general';
+    var flag = { 'Social media': 'social', 'Everyday tasks': 'admin', 'Numbers': 'numbers' }[data.get('topic')] || 'general';
     var params = {
       name: String(data.get('name')).trim().split(/\s+/)[0].slice(0, 24),
-      business: String(data.get('business')).trim().slice(0, 60),
+      business: String(data.get('business')).trim().slice(0, 60) || 'Your request',
       email: String(data.get('email')).trim()
     };
     params[flag] = true;
@@ -44,7 +43,7 @@
   // then one tap to say "call me" or "email me", which is sent to us as a follow-up.
   var hooks = {
     'Social media': 'Your page should work while you sleep.',
-    'Admin': 'You didn\'t start this to do admin.',
+    'Everyday tasks': 'You didn\'t start this to do paperwork.',
     'Numbers': 'The answer is already in your numbers.',
     'Not sure yet': 'You bring the problem. We\'ll find the cause.'
   };
@@ -63,47 +62,68 @@
     document.documentElement.classList.add('sent-open');
     title.focus({ preventScroll: true });
 
-    function finish(how, phone) {
+    function finish(how, phone, when) {
       if (chosen) return;
       chosen = true;
-      var call = how === 'call';
+      var call = how === 'call', project = String(data.get('business') || '').trim();
+      var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
       var msg = new FormData();
       msg.append('access_key', data.get('access_key'));
       msg.append('from_name', 'Visionize website');
-      msg.append('subject', first + ' wants ' + (call ? 'a CALL' : 'an EMAIL') + ' (' + data.get('business') + ')');
+      msg.append('subject', first + (call ? ' wants a CALL: ' + when : ' wants an EMAIL') + (project ? ' (' + project + ')' : ''));
       msg.append('name', data.get('name'));
-      msg.append('business', data.get('business'));
+      msg.append('project', project || '-');
       msg.append('email', data.get('email'));
       msg.append('phone', phone || '-');
       msg.append('help_with', data.get('topic'));
       msg.append('wants', call ? 'A phone call' : 'An email');
+      if (call) msg.append('when', when + ' (their local time, ' + (zone || 'time zone unknown') + ')');
       // keepalive: still sent if they close the page straight away.
       fetch(endpointOf(form), { method: 'POST', body: msg, headers: { Accept: 'application/json' }, keepalive: true }).catch(function () {});
-      title.textContent = call ? 'Perfect. We\'ll call you.' : 'Perfect. We\'ll email you.';
-      $('sent-hook').textContent = 'Our team will be in touch shortly.';
+      sent.classList.add('settled');
+      sent.classList.remove('picking');
+      title.textContent = 'We\'ll get back to you' + (first ? ', ' + first : '') + '.';
+      $('sent-hook').textContent = call ? when + '. We\'ll confirm it with you.' : 'Our team will be in touch shortly.';
       $('sent-ask').hidden = true;
       $('sent-done').hidden = false;
       title.focus({ preventScroll: true });
     }
 
-    sent.querySelectorAll('[data-choice]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var phone = String(data.get('phone') || '').trim();
-        if (b.getAttribute('data-choice') === 'email') return finish('email', phone);
-        if (phone) return finish('call', phone);
-        // No number on the form: ask for it here.
-        sent.querySelector('.sent-choices').hidden = true;
-        $('sent-q').hidden = true;
-        $('sent-phone').hidden = false;
-        $('sent-tel').focus();
-      });
-    });
-    $('sent-phone').addEventListener('submit', function (e) {
+    function pick(box, name, value, top, main) {
+      var label = document.createElement('label'), input = document.createElement('input'), span = document.createElement('span'), b = document.createElement('b');
+      input.type = 'radio'; input.name = name; input.value = value; input.setAttribute('aria-label', value);
+      if (top) { var small = document.createElement('small'); small.textContent = top; span.append(small); }
+      b.textContent = main; span.append(b); label.append(input, span); box.append(label);
+    }
+    $('sent-days').textContent = ''; $('sent-times').textContent = '';
+    for (var i = 1; i <= 8; i++) { // the next 8 days, starting tomorrow
+      var d = new Date(); d.setDate(d.getDate() + i);
+      pick($('sent-days'), 'day', d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }),
+        d.toLocaleDateString('en-GB', { weekday: 'short' }), d.getDate());
+    }
+    ['10am', '12pm', '2pm', '4pm', '6pm', '8pm'].forEach(function (t) { pick($('sent-times'), 'time', t, '', t); });
+
+    var phone = String(data.get('phone') || '').trim();
+    sent.querySelector('[data-choice=email]').onclick = function () { finish('email', phone); };
+    sent.querySelector('[data-choice=call]').onclick = function () {
+      sent.classList.add('picking', 'settled');
+      title.textContent = 'When suits you?';
+      sent.querySelector('.sent-choices').hidden = true;
+      $('sent-q').hidden = true;
+      $('sent-phone').hidden = !!phone; // only ask if the form didn't have it
+      $('sent-when').hidden = false;
+      sent.scrollTop = 0;
+      title.focus({ preventScroll: true });
+    };
+    $('sent-when').onchange = function () { $('sent-err').textContent = ''; };
+    $('sent-when').onsubmit = function (e) {
       e.preventDefault();
-      var v = $('sent-tel').value.trim();
-      if (v.replace(/\D/g, '').length < 7) { $('sent-tel').setAttribute('aria-invalid', 'true'); $('sent-tel').focus(); return; }
-      finish('call', v);
-    });
+      var f = new FormData(e.target), tel = phone || $('sent-tel').value.trim(), err = $('sent-err');
+      if (!f.get('day')) { err.textContent = 'Please tap a day.'; return; }
+      if (!f.get('time')) { err.textContent = 'Please tap a time.'; return; }
+      if (tel.replace(/\D/g, '').length < 7) { err.textContent = 'Please add a number we can call.'; $('sent-tel').focus(); return; }
+      finish('call', tel, f.get('day') + ' at ' + f.get('time'));
+    };
 
     sent.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
@@ -119,13 +139,15 @@
   }
   function endpointOf(f) { return f.getAttribute('data-endpoint'); }
 
+  form.addEventListener('input', function () { if (status.classList.contains('err')) { status.textContent = ''; status.className = 'form-status'; } });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (form.website && form.website.value) return; // spam trap
 
     if (!form.checkValidity()) {
-      var bad = form.querySelector(':invalid');
-      show('Please fill in your name, business name, a valid email and what is slowing you down.', false);
+      var bad = form.querySelector('input:invalid, textarea:invalid');
+      show(bad && bad.name === 'topic' ? 'Please pick what you need help with.' : 'Please add a few words, your name and a valid email.', false);
       if (bad) bad.focus();
       return;
     }
@@ -137,13 +159,13 @@
     if (!endpoint || endpoint.indexOf('FORM-ENDPOINT') !== -1) {
       var to = form.getAttribute('data-email');
       var body = 'Name: ' + data.get('name') +
-        '\nBusiness: ' + data.get('business') +
+        '\nProject: ' + (data.get('business') || '-') +
         '\nEmail: ' + data.get('email') +
         '\nPhone/WhatsApp: ' + (data.get('phone') || '-') +
         '\nHelp with: ' + (data.get('topic') || '-') +
-        '\n\nWhat is slowing my business down:\n' + data.get('message');
+        '\n\nMore details:\n' + data.get('message');
       window.location.href = 'mailto:' + to +
-        '?subject=' + encodeURIComponent('Free Health Check: ' + data.get('business')) +
+        '?subject=' + encodeURIComponent('Free Health Check: ' + data.get('name')) +
         '&body=' + encodeURIComponent(body);
       show('Your email app should open with your message ready to send.', true);
       return;
@@ -252,7 +274,7 @@
   // Each answer has its own link (?for=social) so a version can be shared directly.
   var chips = document.querySelectorAll('[data-pick]');
   if (chips.length) {
-    var paths = { social: 'social media', admin: 'admin', numbers: 'your numbers', general: '' };
+    var paths = { social: 'social media', admin: 'everyday tasks', numbers: 'your numbers', general: '' };
     var note = document.querySelector('.picker-note');
     function apply(path, animate) {
       if (!paths.hasOwnProperty(path)) path = '';
