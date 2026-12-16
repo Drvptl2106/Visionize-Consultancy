@@ -3,15 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Book a free Business Health Check | Visionize</title>
-  <meta name="description" content="Tell us what's slowing your business down and book a free 60 to 90 minute Business Health Check. For small businesses in the UK and India.">
-  <link rel="canonical" href="https://visionizeconsultancy.com/contact.html">
+  <title>Let's talk | Visionize Consultancy</title>
+  <meta name="description" content="Tell us what you need help with. A business, a side project or just a page. Takes under a minute.">
+  <link rel="canonical" href="https://visionizeconsultancy.com/contact">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Visionize Consultancy">
+  <meta property="og:title" content="What can we take off your plate?">
+  <meta property="og:description" content="A business, a side project or just a page. Tell us in under a minute.">
+  <meta property="og:url" content="https://visionizeconsultancy.com/contact">
+  <meta property="og:image" content="https://visionizeconsultancy.com/assets/share-contact.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fc6704">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20261216c">
+  <link rel="stylesheet" href="assets/styles.css?v=20261216d">
   <script>document.documentElement.className += " js";</script>
 </head>
-<body>
+<body class="contact-page">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -31,7 +40,7 @@
   <main id="main">
     <section>
       <div class="wrap contact-layout">
-        <div>
+        <div class="contact-main">
           <p class="eyebrow">Contact</p>
           <h1>What can we take off your plate?</h1>
           <p class="lead">A business, a side project or just a page. It all counts, and your first Health Check is free.</p>
@@ -51,6 +60,8 @@
             <input type="hidden" name="access_key" value="497b7b3b-72c5-4989-8eed-16e5bd28054e">
             <input type="hidden" name="subject" value="New Health Check request from the website">
             <input type="hidden" name="from_name" value="Visionize website">
+            <div class="form-top"><button type="button" class="back" id="back" hidden>&larr; Back</button><div class="bar" aria-hidden="true"><i></i></div><span class="count" id="count" aria-live="polite">Step 1 of 3</span></div>
+            <div class="step on" data-step="1">
             <fieldset class="topics" id="topics">
               <legend>Pick one</legend>
               <div class="topic-cards">
@@ -60,6 +71,8 @@
                 <label><input type="radio" name="topic" value="Not sure yet" required><span><b>Not sure yet</b><small>That's fine, we'll work it out together</small></span></label>
               </div>
             </fieldset>
+            </div>
+            <div class="step" data-step="2">
             <div class="field">
               <label for="message">Tell us a bit more</label>
               <textarea id="message" name="message" required placeholder="For example: I post every day but nobody replies. Or: I lose track of bookings in WhatsApp."></textarea>
@@ -68,6 +81,9 @@
               <label for="business">What's it called? <span class="hint">(optional: your page, project or business)</span></label>
               <input id="business" name="business" type="text">
             </div>
+              <button type="button" class="btn next" id="next">Next</button>
+            </div>
+            <div class="step" data-step="3">
             <div class="row">
               <div class="field">
                 <label for="name">Your name</label>
@@ -78,21 +94,18 @@
                 <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
               </div>
             </div>
-            <div class="field">
-              <label for="phone">Phone or WhatsApp <span class="hint">(optional, with country code)</span></label>
-              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+44 or +91 …">
-            </div>
             <div class="hp" aria-hidden="true">
               <label for="website">Leave this empty</label>
               <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
             <p class="form-note">We only use these details to reply to you. See our <a href="privacy.html">privacy notice</a>.</p>
             <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-            <div><button class="btn" type="submit">Send my request</button></div>
+              <button class="btn" type="submit">Send my request</button>
+            </div>
           </form>
         </div>
 
-        <aside class="card" style="margin-top:32px">
+        <aside class="card contact-aside">
           <h2 style="font-size:1.25rem">Other ways to reach us</h2>
           <p>Email: <a href="mailto:inquiry@visionizeconsultancy.com">inquiry@visionizeconsultancy.com</a></p>
           
@@ -112,8 +125,8 @@
     <div class="wrap">
       <span>&copy; <span data-year>2026</span> Visionize. Serving the UK and India.</span>
       <span>
-        <a href="mailto:inquiry@visionizeconsultancy.com">inquiry@visionizeconsultancy.com</a> ·
-        <a href="./">Home</a> ·
+        <a href="mailto:inquiry@visionizeconsultancy.com">inquiry@visionizeconsultancy.com</a>
+        <a href="./">Home</a>
         <a href="privacy.html">Privacy</a>
       </span>
     </div>
@@ -152,6 +165,6 @@
   </div>
 
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/site.js?v=20261216c" defer></script>
+  <script src="assets/site.js?v=20261216d" defer></script>
 </body>
 </html>

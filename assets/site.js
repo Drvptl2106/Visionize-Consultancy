@@ -139,15 +139,54 @@
   }
   function endpointOf(f) { return f.getAttribute('data-endpoint'); }
 
+  // ---- Phones: one question per screen. On wider screens the whole form shows at once.
+  var phoneSize = window.matchMedia('(max-width: 719px)');
+  var steps = form.querySelectorAll('.step'), at = 1;
+  function go(n, fromHistory) {
+    at = n;
+    steps.forEach(function (s) { s.classList.toggle('on', +s.getAttribute('data-step') === n); });
+    form.setAttribute('data-at', n);
+    document.body.classList.toggle('in-steps', n > 1);
+    document.getElementById('back').hidden = n === 1;
+    document.getElementById('count').textContent = 'Step ' + n + ' of 3';
+    status.textContent = ''; status.className = 'form-status';
+    if (!phoneSize.matches) return;
+    window.scrollTo(0, 0);
+    if (!fromHistory) history.pushState({ step: n }, '');
+    var first = n > 1 && steps[n - 1].querySelector('textarea, input');
+    if (first) first.focus({ preventScroll: true });
+  }
+  form.setAttribute('data-at', 1);
+  history.replaceState({ step: 1 }, '');
+  // The phone's own back button goes to the previous question.
+  window.addEventListener('popstate', function (e) {
+    if (document.getElementById('sent').hidden) go((e.state && e.state.step) || 1, true);
+  });
+  form.querySelectorAll('.topic-cards label').forEach(function (l) {
+    l.addEventListener('click', function (e) {
+      if (phoneSize.matches && e.target.tagName === 'INPUT') setTimeout(function () { if (at === 1) go(2); }, 220);
+    });
+  });
+  document.getElementById('back').addEventListener('click', function () { history.back(); });
+  function next() {
+    var m = form.message;
+    if (!m.value.trim()) { m.setAttribute('aria-invalid', 'true'); m.focus(); return; }
+    go(3);
+  }
+  document.getElementById('next').addEventListener('click', next);
+  form.message.addEventListener('input', function () { this.removeAttribute('aria-invalid'); });
+  if (pre && phoneSize.matches) go(2); // already chosen on the home page
+
   form.addEventListener('input', function () { if (status.classList.contains('err')) { status.textContent = ''; status.className = 'form-status'; } });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (phoneSize.matches && at < 3) { if (at === 2) next(); return; } // Enter key on an earlier step
     if (form.website && form.website.value) return; // spam trap
 
     if (!form.checkValidity()) {
       var bad = form.querySelector('input:invalid, textarea:invalid');
-      show(bad && bad.name === 'topic' ? 'Please pick what you need help with.' : 'Please add a few words, your name and a valid email.', false);
+      show(bad && bad.name === 'topic' ? 'Please pick what you need help with.' : bad && bad.name === 'message' ? 'Please tell us a bit more.' : 'Please add your name and a valid email.', false);
       if (bad) bad.focus();
       return;
     }
@@ -282,8 +321,8 @@
       else document.documentElement.removeAttribute('data-path');
       chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-pick') === path ? 'true' : 'false'); });
       if (note) note.textContent = path && path !== 'general' ? 'Showing how we help with ' + paths[path] + '. Scroll down to see it.' : (path ? 'Showing everything we do.' : '');
-      document.querySelectorAll('a[href^="contact.html"]').forEach(function (a) {
-        a.setAttribute('href', 'contact.html' + (path && path !== 'general' ? '?for=' + path : ''));
+      document.querySelectorAll('a[href^="contact"]').forEach(function (a) {
+        a.setAttribute('href', 'contact' + (path && path !== 'general' ? '?for=' + path : ''));
       });
       if (animate && !reduce) {
         document.querySelectorAll('[data-v], .svc').forEach(function (e) {
@@ -514,22 +553,4 @@
   });
   go(0);
   if (!reduce) timer = setInterval(function () { go(i + 1); }, 6000);
-})();
-
-
-// ===== Phones: show the pinned booking button after the hero, hide it at the final call to action =====
-(function () {
-  var cta = document.querySelector('.mobile-cta');
-  var hero = document.querySelector('.hero-actions');
-  var band = document.querySelector('.cta-band');
-  if (!cta || !hero || !('IntersectionObserver' in window)) return;
-  var heroVisible = true, bandVisible = false;
-  function update() {
-    var on = !heroVisible && !bandVisible;
-    cta.classList.toggle('show', on);
-    cta.setAttribute('aria-hidden', on ? 'false' : 'true');
-    cta.tabIndex = on ? 0 : -1;
-  }
-  new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; update(); }).observe(hero);
-  if (band) new IntersectionObserver(function (es) { bandVisible = es[0].isIntersecting; update(); }).observe(band);
 })();
