@@ -592,3 +592,15 @@ html[data-path="numbers"] .svc[data-for="numbers"] .fit { display: inline-block;
   .sent, .sent h2, .sent p, .sent .sent-go { animation: none; }
   .sent-v .draw { animation: none; stroke-dashoffset: 0; }
 }
+
+.sent [hidden] { display: none; }
+.sent .sent-hook { font-size: 1.3rem; line-height: 1.35; }
+.sent .sent-q { font-weight: 700; margin: 28px 0 12px; animation: none; }
+.sent-choices { display: flex; gap: 12px; justify-content: center; }
+.sent-choices .btn { flex: 1 1 0; max-width: 190px; margin: 0; padding: 18px 12px; font-size: 1.1rem; }
+.sent-phone { max-width: 320px; margin: 24px auto 0; }
+.sent-phone label { display: block; font-weight: 700; margin-bottom: 8px; }
+.sent-phone input { width: 100%; font: inherit; font-size: 1.1rem; text-align: center; padding: 14px; border: 2px solid var(--deep); border-radius: 999px; background: #fff; color: var(--ink); }
+.sent-phone input[aria-invalid] { border-color: #8a1f1f; }
+.sent-phone .btn { width: 100%; padding: 16px; }
+.sent #sent-done { animation: none; }

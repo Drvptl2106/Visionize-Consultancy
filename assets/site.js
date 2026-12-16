@@ -40,30 +40,84 @@
     }).catch(function () {});
   }
 
-  // Full-screen "request received" moment, sweeping out from the button.
-  function celebrate(name, from) {
+  // Full-screen moment after the enquiry has been delivered: a line to remember,
+  // then one tap to say "call me" or "email me", which is sent to us as a follow-up.
+  var hooks = {
+    'Social media': 'Likes don\'t pay the bills. Customers do.',
+    'Admin': 'You didn\'t start a business to do admin.',
+    'Numbers': 'Your numbers are trying to tell you something.',
+    'Not sure yet': 'Not sure where to start? That\'s our job.'
+  };
+  function celebrate(data, from) {
     var sent = document.getElementById('sent');
     if (!sent) return;
-    var first = String(name || '').trim().split(/\s+/)[0].slice(0, 24);
-    var title = document.getElementById('sent-title');
-    title.textContent = first ? 'We\'ve got it, ' + first + '.' : 'We\'ve got it.';
+    var $ = function (id) { return document.getElementById(id); };
+    var first = String(data.get('name') || '').trim().split(/\s+/)[0].slice(0, 24);
+    var title = $('sent-title'), chosen = false;
+    title.textContent = 'Best decision you\'ll make today' + (first ? ', ' + first : '') + '.';
+    $('sent-hook').textContent = hooks[data.get('topic')] || '';
     var r = from.getBoundingClientRect();
     sent.style.setProperty('--x', (r.left + r.width / 2) + 'px');
     sent.style.setProperty('--y', (r.top + r.height / 2) + 'px');
     sent.hidden = false;
     document.documentElement.classList.add('sent-open');
     title.focus({ preventScroll: true });
+
+    function finish(how, phone) {
+      if (chosen) return;
+      chosen = true;
+      var call = how === 'call';
+      var msg = new FormData();
+      msg.append('access_key', data.get('access_key'));
+      msg.append('from_name', 'Visionize website');
+      msg.append('subject', first + ' wants ' + (call ? 'a CALL' : 'an EMAIL') + ' (' + data.get('business') + ')');
+      msg.append('name', data.get('name'));
+      msg.append('business', data.get('business'));
+      msg.append('email', data.get('email'));
+      msg.append('phone', phone || '-');
+      msg.append('help_with', data.get('topic'));
+      msg.append('wants', call ? 'A phone call' : 'An email');
+      // keepalive: still sent if they close the page straight away.
+      fetch(endpointOf(form), { method: 'POST', body: msg, headers: { Accept: 'application/json' }, keepalive: true }).catch(function () {});
+      title.textContent = call ? 'Perfect. We\'ll call you.' : 'Perfect. We\'ll email you.';
+      $('sent-hook').textContent = 'Our team will be in touch shortly.';
+      $('sent-ask').hidden = true;
+      $('sent-done').hidden = false;
+      title.focus({ preventScroll: true });
+    }
+
+    sent.querySelectorAll('[data-choice]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var phone = String(data.get('phone') || '').trim();
+        if (b.getAttribute('data-choice') === 'email') return finish('email', phone);
+        if (phone) return finish('call', phone);
+        // No number on the form: ask for it here.
+        sent.querySelector('.sent-choices').hidden = true;
+        $('sent-q').hidden = true;
+        $('sent-phone').hidden = false;
+        $('sent-tel').focus();
+      });
+    });
+    $('sent-phone').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = $('sent-tel').value.trim();
+      if (v.replace(/\D/g, '').length < 7) { $('sent-tel').setAttribute('aria-invalid', 'true'); $('sent-tel').focus(); return; }
+      finish('call', v);
+    });
+
     sent.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         sent.hidden = true;
         document.documentElement.classList.remove('sent-open');
         from.focus();
-      } else if (e.key === 'Tab') { // the only control is the link
-        e.preventDefault();
-        sent.querySelector('a').focus();
+      } else if (e.key === 'Tab') { // keep focus inside the screen
+        var f = Array.prototype.filter.call(sent.querySelectorAll('button, input, a'), function (x) { return x.offsetParent !== null || x.getClientRects().length; });
+        var a = document.activeElement, n = f.indexOf(a);
+        if (e.shiftKey ? n <= 0 : n === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
       }
     });
   }
+  function endpointOf(f) { return f.getAttribute('data-endpoint'); }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -105,8 +159,8 @@
       .then(function (json) {
         if (json && (json.success === false || json.success === 'false')) throw new Error('not sent');
         form.reset();
-        show("Thanks! We've got your message and will reply within two working days.", true);
-        celebrate(data.get('name'), btn);
+        show("Thanks! We've got your message and will be in touch shortly.", true);
+        celebrate(data, btn);
         thankByEmail(data);
       })
       .catch(function () {

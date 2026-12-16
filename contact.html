@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://visionizeconsultancy.com/contact.html">
   <meta name="theme-color" content="#fc6704">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20261215a">
+  <link rel="stylesheet" href="assets/styles.css?v=20261216a">
   <script>document.documentElement.className += " js";</script>
 </head>
 <body>
@@ -34,7 +34,7 @@
         <div>
           <p class="eyebrow">Contact</p>
           <h1>Book a free Health Check</h1>
-          <p class="lead">Tell us a little about your business. We'll reply within two working days to set up a time that suits you, UK or India.</p>
+          <p class="lead">Tell us a little about your business. We'll be in touch shortly, UK or India.</p>
 
           <!--
             FORM SETUP: the form posts to Web3Forms, which emails each request to
@@ -97,7 +97,7 @@
         <aside class="card" style="margin-top:32px">
           <h2 style="font-size:1.25rem">Other ways to reach us</h2>
           <p>Email: <a href="mailto:inquiry@visionizeconsultancy.com">inquiry@visionizeconsultancy.com</a></p>
-          <p>We usually reply within a day.</p>
+          
           <h3 style="margin-top:24px">What happens next</h3>
           <ul class="checks">
             <li>We reply and agree a time for a 60 to 90 minute call.</li>
@@ -130,13 +130,25 @@
         <path mask="url(#sent-m1)" d="M89 96.5H126C137 96.5 144 102.5 149 112L212.5 232.5C216.5 240 216.5 248.5 213 256L203 275.5C198 286 183.5 286.5 177.5 276L85.5 107.5C81.5 100 83 96.5 89 96.5Z" fill="#fff"/>
         <path mask="url(#sent-m2)" d="M250 112H278.5C282.5 112 283.5 114.5 281.5 118.5L225.5 227.5L208.5 197C203.5 187.5 203.5 179.5 208.5 170L229 131.5C235 119.5 240 112 250 112Z" fill="#fff"/>
       </svg>
-      <h2 id="sent-title" tabindex="-1">We've got it.</h2>
-      <p>Your Health Check request is with our team. An advisor will email you within two working days to set up a time.</p>
-      <div class="sent-go"><a class="btn" href="./">Back to the website</a></div>
+      <h2 id="sent-title" tabindex="-1">Best decision you'll make today.</h2>
+      <p class="sent-hook" id="sent-hook"></p>
+      <div class="sent-go" id="sent-ask">
+        <p class="sent-q" id="sent-q">How should we get in touch?</p>
+        <div class="sent-choices" role="group" aria-labelledby="sent-q">
+          <button class="btn" type="button" data-choice="call">Call me</button>
+          <button class="btn" type="button" data-choice="email">Email me</button>
+        </div>
+        <form class="sent-phone" id="sent-phone" novalidate hidden>
+          <label for="sent-tel">Best number to call</label>
+          <input id="sent-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+44 or +91 …" required>
+          <button class="btn" type="submit">Done</button>
+        </form>
+      </div>
+      <div class="sent-go" id="sent-done" hidden><a class="btn" href="./">Back to the website</a></div>
     </div>
   </div>
 
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/site.js?v=20261215b" defer></script>
+  <script src="assets/site.js?v=20261216a" defer></script>
 </body>
 </html>
